@@ -1,0 +1,7 @@
+{
+  "typeface": {
+    "brand": { "$type": "fontFamily", "$value": "'Cairo', 'Tajawal', ui-sans-serif, system-ui, sans-serif" },
+    "plain": { "$type": "fontFamily", "$value": "'Cairo', 'Tajawal', ui-sans-serif, system-ui, sans-serif" },
+    "mono": { "$type": "fontFamily", "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" }
+  }
+}

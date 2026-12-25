@@ -1,0 +1,59 @@
+{
+  "name": "design-system",
+  "version": "3.0.0",
+  "private": true,
+  "description": "SYS Design System — monorepo: @sys/styles (CSS tokens) + @sys/react (Mantine-based components).",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SYSYouth/design-system.git"
+  },
+  "homepage": "https://github.com/SYSYouth/design-system",
+  "bugs": {
+    "url": "https://github.com/SYSYouth/design-system/issues"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "examples/*"
+  ],
+  "scripts": {
+    "prebuild": "npm run tokens",
+    "build": "npm -w @sys/react run build",
+    "typecheck": "npm -w @sys/react run build && npm -w @sys/react run typecheck && npm -w @sys/docs run typecheck && npm -w examples/styleguide run typecheck",
+    "test": "npm -w @sys/react run test",
+    "lint": "npm run typecheck && npm run lint:tokens && npm run lint:pack",
+    "ci": "npm run tokens && npm run build && npm run typecheck && npm run test && npm run lint:tokens && npm run lint:pack",
+    "dev": "npm -w @sys/react run build && npm -w @sys/docs run dev",
+    "dev:docs": "npm -w @sys/react run build && npm -w @sys/docs run dev",
+    "dev:styleguide": "npm -w @sys/react run build && npm -w examples/styleguide run dev",
+    "build:docs": "npm run build && npm -w @sys/docs run build",
+    "build:example": "npm run build && npm -w examples/styleguide run build",
+    "test:docs": "npm -w @sys/docs run test",
+    "check:coverage": "npm -w @sys/docs run check:coverage",
+    "lint:tokens": "node scripts/validate-tokens.mjs",
+    "tokens:gen": "node scripts/gen-color.mjs",
+    "tokens:build": "node scripts/build-tokens.mjs",
+    "tokens": "npm run tokens:gen && npm run tokens:build",
+    "lint:bundle": "node scripts/check-bundle.mjs",
+    "lint:pack": "npm run lint:tokens && publint packages/styles && publint packages/react",
+    "perf": "lhci autorun --config=lighthouserc.json"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.2",
+    "@lhci/cli": "^0.16.1",
+    "@material/material-color-utilities": "^0.3.0",
+    "@playwright/test": "^1.65.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.7.0",
+    "publint": "^0.3.0",
+    "style-dictionary": "^4.3.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.4.1"
+  },
+  "dependencies": {
+    "recharts": "^3.11.3"
+  }
+}

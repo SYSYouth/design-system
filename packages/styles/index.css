@@ -1,0 +1,7 @@
+/* SYS Design System — canonical import order.
+   Note: cascade layers (@layer) are not used because Vite's CSS build inlines
+   @import and drops layer(); ordering is enforced by this import order instead. */
+@import "./foundations.css";
+@import "./themes.css";
+@import "./tokens.css";
+@import "./components.css";

@@ -1,0 +1,242 @@
+/* ===========================================================
+   SYS Design System · Themes
+   Three site identities built on the same foundations.
+   Every component reads ONLY --site-* / scale tokens.
+   =========================================================== */
+
+/* ===========================================================
+   Shared theme architecture (structure of every site theme)
+   =========================================================== */
+:root {
+  /* Every theme must define */
+  /* brand-600 مش 500: الأبيض عليه 5.08:1 (AA) بدل 3.86 */
+  --site-accent: var(--brand-600);
+  --site-accent-strong: var(--brand-700);
+  --site-on-accent: #fff;
+  --site-accent-soft: var(--brand-50);
+
+  /* Surfaces */
+  --site-bg: var(--ink-50);
+  --site-bg-muted: var(--ink-100);
+  --site-fg: var(--ink-900);
+  /* ink-600 مش 500: 4.47 كان أقل من AA بفارق بسيط */
+  /* ink-700: أوصاف/نصوص ثانوية على #f2f0f4 = 7:1 تقريبًا. كانت 5.7 مع ink-600
+     لكنها تنزل لـ4.1 على --site-card-alt الأغمق، فتخطت AA في عدة مواضع. */
+  --site-muted: var(--ink-700);
+  --site-card: #fff;
+  --site-card-border: var(--ink-200);
+  --site-inverse-bg: var(--ink-950);
+  --site-inverse-fg: #fff;
+  --site-inverse-muted: var(--brand-100);
+  --site-on-dark-border: rgba(147, 197, 253, .18);
+  --site-overlay: rgba(6, 18, 39, .55);
+  --site-card-alt: var(--ink-50);           /* subtle inset cards */
+  --site-chip-bg: var(--ink-100);
+  --site-chip-border: var(--ink-200);
+  --site-chip-fg: var(--ink-800);
+
+  /* Inputs */
+  --site-input-bg: #fff;
+  --site-input-border: var(--ink-200);
+  --site-input-fg: var(--ink-900);
+
+  /* Table */
+  --site-table-head-bg: var(--ink-50);
+  --site-table-head-fg: var(--ink-600);
+  --site-table-hover: var(--ink-50);
+
+  /* Hero */
+  --site-hero-bg: linear-gradient(160deg, #061227 8%, #08203c 46%, #0b2655 100%);
+  --site-hero-fg: #fff;
+  --site-hero-accent: #93c5fd;
+  --site-hero-grid-opacity: .5;
+  --site-hero-lead: var(--brand-100, #dbeafe);
+  --site-hero-stat-bg: rgba(255, 255, 255, .06);
+  --site-hero-stat-border: rgba(191, 219, 254, .18);
+  --site-hero-stat-fg: #fff;
+  --site-hero-stat-label: #bfdbfe;
+
+  /* Buttons (outline border token, remapped in dark) */
+  --site-btn-border: var(--ink-300);
+
+  /* Eyebrow */
+  --site-eyebrow-bg: var(--ink-50);
+  --site-eyebrow-fg: var(--ink-700);
+  --site-eyebrow-border: var(--ink-200);
+}
+
+/* Brand scale (blue) — derived from M3 primary palette (single source) */
+:root {
+  --brand-50:  var(--sys-palette-primary-95);
+  --brand-100: var(--sys-palette-primary-90);
+  --brand-200: var(--sys-palette-primary-80);
+  --brand-300: var(--sys-palette-primary-70);
+  --brand-400: var(--sys-palette-primary-60);
+  --brand-500: var(--sys-palette-primary-50);
+  --brand-600: var(--sys-palette-primary-40);
+  --brand-700: var(--sys-palette-primary-30);
+  --brand-800: var(--sys-palette-primary-20);
+  --brand-900: var(--sys-palette-primary-10);
+  --brand-950: var(--sys-palette-primary-0);
+}
+
+/* ===========================================================
+   × Competition — tech-blue (the SYS core identity)
+   =========================================================== */
+[data-site='competition'] {
+  --site-accent: var(--brand-600);
+  --site-accent-strong: var(--brand-700);
+  --site-accent-soft: var(--brand-50);
+
+  --site-hero-accent: #93c5fd;
+  --site-hero-lead: var(--brand-100);
+  --site-hero-stat-label: var(--brand-200);
+
+  --site-eyebrow-bg: var(--brand-50);
+  --site-eyebrow-fg: var(--brand-700);
+  --site-eyebrow-border: var(--brand-100);
+}
+
+/* ===========================================================
+   هوية ألوان واحدة: Competition
+   كل مواقع SYS بتستخدم نفس بالِت الألوان — data-site باقي للدلالة/السياق فقط،
+   ومفيش أي overrides لونية للمواقع التانية. أي إضافة لون جديدة لازم تكون
+   نابعة من نفس العقد (--site-*) هنا. */
+[data-site='medical'],
+[data-site='youth'] {
+  --site-accent: var(--brand-600);
+  --site-accent-strong: var(--brand-700);
+  --site-accent-soft: var(--brand-50);
+  --site-hero-accent: var(--brand-300);
+  --site-hero-lead: var(--brand-100);
+  --site-hero-stat-label: var(--brand-200);
+  --site-eyebrow-bg: var(--brand-50);
+  --site-eyebrow-fg: var(--brand-700);
+  --site-eyebrow-border: var(--brand-100);
+}
+
+/* ===========================================================
+   Dark mode — one remap for every theme
+   =========================================================== */
+[data-mode='dark'] {
+  /* أسطح داكنة مائلة للأزرق بدل الأسود الصافي (ink-950 = #020617) الذي كان
+     ثقيلًا ومزعجًا؛ النسب على هذه الأسطح: fg 14.8:1 وmuted 8.4:1. */
+  --site-bg: #0f1625;
+  --site-bg-muted: #141d2f;
+  --site-fg: #e8eefa;
+  --site-muted: #b3c0d6;
+  --site-card: #19233a;
+  --site-card-border: #2a3652;
+  --site-card-alt: #141d2f;
+  --site-chip-bg: #141d2f;
+  --site-chip-border: #2a3652;
+  --site-chip-fg: var(--ink-100);
+
+  --site-accent-soft: color-mix(in srgb, var(--site-accent) 20%, transparent);
+  --site-btn-border: var(--ink-600);
+  --site-eyebrow-bg: color-mix(in srgb, var(--site-accent) 16%, transparent);
+  --site-eyebrow-fg: var(--brand-300);
+  --site-eyebrow-border: color-mix(in srgb, var(--site-accent) 30%, transparent);
+  --site-hero-accent: var(--brand-300);
+  --site-hero-lead: var(--brand-200);
+  --site-hero-stat-border: var(--ink-700);
+  --site-hero-stat-label: var(--brand-200);
+
+  /* كانت brand-700 (#00419d) على #1b1b1f = 1.4:1 — أي رابط أو "accent-strong"
+     في الوضع الداكن كان غير مقروء. */
+  --site-accent: var(--brand-300);
+  --site-accent-strong: var(--brand-200);
+  --site-on-accent: #061227;
+  --site-table-head-fg: var(--ink-300);
+
+  /* ألوان الحالة كنص: النسخ الفاتحة فقط هي التي تُقرأ على الأسطح الداكنة. */
+  --ok: #6ee7b7;
+  --warn: #fbbf24;
+  --danger: #fca5a5;
+  --info: #93c5fd;
+
+  /* في الوضع الداكن لازم التوست/العناصر المعكوسة تنفصل عن خلفية الصفحة */
+  --site-inverse-bg: #26334f;
+  --site-inverse-fg: #eef3fb;
+  --site-inverse-muted: #b3c0d6;
+  --site-overlay: rgba(5, 11, 22, .72);
+  /* ألوان الحالة على الأسطح الداكنة (كانت 3.63) */
+  --danger-ink: #fca5a5;
+  --ok-ink: #6ee7b7;
+  --warn-ink: #fbbf24;
+
+  --site-input-bg: #141d2f;
+  --site-input-border: #2a3652;
+  --site-input-fg: #e8eefa;
+
+  --site-table-head-bg: #141d2f;
+  --site-table-head-fg: #b3c0d6;
+  --site-table-hover: #1c2740;
+
+  /* status backgrounds get quiet dark tints */
+  --ok-bg: rgba(0, 151, 103, .14);
+  --warn-bg: rgba(183, 80, 0, .14);
+  --danger-bg: rgba(220, 38, 38, .14);
+  /* كانت --info-bg فاتحة في الوضع الداكن فنص Notice الأزرق الفاتح يقع على أزرق فاتح */
+  --info-bg: rgba(29, 78, 216, .18);
+  --info-border: rgba(147, 197, 253, .35);
+  --info-ink: #93c5fd;
+}
+
+/* light-mode outline border token (dark value set above) */
+[data-mode='light'] {
+  --site-btn-border: var(--ink-300);
+}
+
+/* قبل ما React يركّب theme-root: خلفية مبدئية حسب التفضيل المحفوظ — تمنع وميض أبيض */
+html[data-pending-mode='dark'] { background: #0f1625; color-scheme: dark; }
+html[data-pending-mode='light'] { background: #ffffff; color-scheme: light light; }
+
+/* ===========================================================
+   Theme root — surfaces + global transitions
+   =========================================================== */
+.theme-root {
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  line-height: var(--leading-base);
+  background: var(--site-bg);
+  color: var(--site-fg);
+  /* Mantine's `c="dimmed"` and helper texts must follow the SYS muted token
+     (Mantine's default is gray-6 ≈ 2.9:1). */
+  --mantine-color-dimmed: var(--site-muted);
+  --mantine-color-placeholder: var(--site-muted);
+  /* Mantine's own red-6 (#fa5252) was used for required marks and field errors
+     at 3.3:1; route them through the SYS danger token instead. */
+  --mantine-color-error: var(--danger);
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background var(--dur-theme) var(--ease-standard),
+    color var(--dur-theme) var(--ease-standard);
+  color-scheme: light;
+}
+[data-mode='dark'] .theme-root, .theme-root[data-mode='dark'] { color-scheme: dark; }
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-root { transition: none; }
+}
+
+.theme-root h1, .theme-root h2, .theme-root h3, .theme-root h4 {
+  line-height: var(--leading-tight);
+  font-weight: var(--fw-extra);
+  /* letter-spacing ممنوع: بيكسر اتصال الحروف العربية */
+}
+
+.theme-root :focus-visible {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+::selection { background: var(--site-accent); color: var(--site-on-accent); }
+
+/* Quiet themed scrollbars */
+.theme-root *::-webkit-scrollbar { width: 10px; height: 10px; }
+.theme-root *::-webkit-scrollbar-thumb { background: var(--ink-300); border-radius: var(--radius-full); }
+.theme-root *::-webkit-scrollbar-thumb:hover { background: var(--ink-400); }
+[data-mode='dark'] .theme-root *::-webkit-scrollbar-thumb { background: var(--ink-700); }

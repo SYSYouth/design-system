@@ -1,0 +1,24 @@
+{
+  "comp": {
+    "button": {
+      "container-color": { "$type": "color", "$value": "{color.primary}" },
+      "label-color": { "$type": "color", "$value": "{color.on-primary}" },
+      "container-shape": { "$type": "dimension", "$value": "{shape.corner.md}" },
+      "label-text-font": { "$type": "typography", "$value": "{typescale.label-large.font-size}" },
+      "hover-state-layer": { "$type": "number", "$value": "{state.hover}" },
+      "pressed-state-layer": { "$type": "number", "$value": "{state.pressed}" }
+    },
+    "card": {
+      "container-color": { "$type": "color", "$value": "{color.surface-container-low}" },
+      "outline-color": { "$type": "color", "$value": "{color.outline-variant}" },
+      "container-shape": { "$type": "dimension", "$value": "{shape.corner.lg}" },
+      "elevation": { "$type": "dimension", "$value": "{elevation.level1}" }
+    },
+    "input": {
+      "container-color": { "$type": "color", "$value": "{color.surface}" },
+      "outline-color": { "$type": "color", "$value": "{color.outline}" },
+      "label-color": { "$type": "color", "$value": "{color.on-surface-variant}" },
+      "container-shape": { "$type": "dimension", "$value": "{shape.corner.sm}" }
+    }
+  }
+}

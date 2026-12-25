@@ -1,0 +1,101 @@
+{
+  "color": {
+    "$type": "color",
+    "primary": {
+      "$value": "{palette.primary.80}"
+    },
+    "on-primary": {
+      "$value": "{palette.primary.20}"
+    },
+    "primary-container": {
+      "$value": "{palette.primary.30}"
+    },
+    "on-primary-container": {
+      "$value": "{palette.primary.90}"
+    },
+    "secondary": {
+      "$value": "{palette.secondary.80}"
+    },
+    "on-secondary": {
+      "$value": "{palette.secondary.20}"
+    },
+    "secondary-container": {
+      "$value": "{palette.secondary.30}"
+    },
+    "on-secondary-container": {
+      "$value": "{palette.secondary.90}"
+    },
+    "tertiary": {
+      "$value": "{palette.tertiary.80}"
+    },
+    "on-tertiary": {
+      "$value": "{palette.tertiary.20}"
+    },
+    "tertiary-container": {
+      "$value": "{palette.tertiary.30}"
+    },
+    "on-tertiary-container": {
+      "$value": "{palette.tertiary.90}"
+    },
+    "error": {
+      "$value": "{palette.error.80}"
+    },
+    "on-error": {
+      "$value": "{palette.error.20}"
+    },
+    "error-container": {
+      "$value": "{palette.error.30}"
+    },
+    "on-error-container": {
+      "$value": "{palette.error.90}"
+    },
+    "surface": {
+      "$value": "{palette.neutral.5}"
+    },
+    "on-surface": {
+      "$value": "{palette.neutral.90}"
+    },
+    "surface-variant": {
+      "$value": "{palette.neutralVariant.30}"
+    },
+    "on-surface-variant": {
+      "$value": "{palette.neutralVariant.80}"
+    },
+    "surface-container-lowest": {
+      "$value": "{palette.neutral.0}"
+    },
+    "surface-container-low": {
+      "$value": "{palette.neutral.10}"
+    },
+    "surface-container": {
+      "$value": "{palette.neutral.15}"
+    },
+    "surface-container-high": {
+      "$value": "{palette.neutral.20}"
+    },
+    "surface-container-highest": {
+      "$value": "{palette.neutral.25}"
+    },
+    "outline": {
+      "$value": "{palette.neutralVariant.60}"
+    },
+    "outline-variant": {
+      "$value": "{palette.neutralVariant.30}"
+    },
+    "inverse-surface": {
+      "$value": "{palette.neutral.90}"
+    },
+    "inverse-on-surface": {
+      "$value": "{palette.neutral.20}"
+    },
+    "inverse-primary": {
+      "$value": "{palette.primary.40}"
+    },
+    "scrim": {
+      "$value": "{palette.neutral.0}"
+    },
+    "shadow": {
+      "$value": "{palette.neutral.0}"
+    }
+  }
+}

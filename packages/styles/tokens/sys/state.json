@@ -1,0 +1,9 @@
+{
+  "state": {
+    "$type": "number",
+    "hover": { "$value": 0.08 },
+    "focus": { "$value": 0.12 },
+    "pressed": { "$value": 0.12 },
+    "dragged": { "$value": 0.16 }
+  }
+}

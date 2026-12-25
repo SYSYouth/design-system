@@ -1,0 +1,421 @@
+/* SYS Docs — layout & presentation. All colors via SYS tokens. */
+
+.doc-topbar {
+  position: sticky;
+  top: 0;
+  /* iOS Safari: notch / dynamic viewport */
+  padding-top: env(safe-area-inset-top, 0px);
+  height: calc(60px + env(safe-area-inset-top, 0px));
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 60px;
+  padding: 0 20px;
+  background: color-mix(in srgb, var(--site-bg) 88%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--site-card-border);
+}
+.doc-topbar-left { display: flex; align-items: center; gap: 8px; }
+.doc-brand { font-weight: 800; text-decoration: none; color: var(--site-fg); display: inline-flex; align-items: center; gap: 6px; min-height: 36px; }
+@media (max-width: 640px) { .doc-brand { min-height: 44px; } }
+.doc-brand span { font-weight: 500; color: var(--site-muted); }
+.doc-nav-toggle { display: none; }
+/* أهداف لمس مريحة على الهاتف (كانت 28×28 وهي أصغر من 44px الموصى بها) */
+@media (max-width: 640px) {
+  .doc-topbar { height: calc(56px + env(safe-area-inset-top, 0px)); padding-inline: 12px; gap: 10px; }
+  .doc-topbar .mantine-ActionIcon-root,
+  .doc-topbar .doc-search-trigger { width: 44px; height: 44px; min-width: 44px; }
+  .doc-topbar .doc-search-trigger { padding: 0; justify-content: center; }
+  .doc-topbar .doc-search-trigger span,
+  .doc-topbar .doc-search-trigger kbd { display: none; }
+  .doc-sidebar-desktop { top: 56px; height: calc(100vh - 56px); }
+  .doc-icon-grid { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); }
+}
+
+.doc-search-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 10px;
+  min-width: 220px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--site-card-border);
+  background: var(--site-card);
+  color: var(--site-muted);
+  cursor: pointer;
+}
+.doc-search-trigger kbd {
+  margin-inline-start: auto;
+  font-size: 0.7rem;
+  padding: 1px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--site-card-border);
+  color: var(--site-muted);
+}
+
+.doc-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); }
+.doc-sidebar-desktop {
+  position: sticky;
+  top: calc(60px + env(safe-area-inset-top, 0px));
+  height: calc(100vh - 60px);
+  height: calc(100dvh - 60px);
+  border-inline-end: 1px solid var(--site-card-border);
+  background: var(--site-bg);
+}
+.doc-sidebar { height: 100%; padding: 12px; }
+.doc-nav-group { margin-top: 10px; }
+.doc-nav-label {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: .04em;
+  color: var(--site-muted);
+  padding: 6px 8px 2px;
+}
+
+/* `.doc-main` sits in a grid cell. `margin: 0 auto` made it shrink-to-fit
+   (443px on the overview, 223px on /foundations/shape) instead of filling the
+   column, so width has to be explicit. */
+.doc-main {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding: 32px 24px 96px;
+  animation: doc-fade .3s ease both;
+  min-width: 0;
+}
+.doc-main > * { min-width: 0; max-width: 100%; }
+.doc-props, .doc-code, .doc-variant, .doc-playground, .doc-variants { max-width: 100%; min-width: 0; }
+@keyframes doc-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.doc-page-header { margin-bottom: 28px; }
+.doc-title { font-size: 2rem; line-height: 1.25; margin: 0 0 6px; }
+.doc-lead { font-size: 1.05rem; line-height: 1.8; margin: 0; }
+.doc-section { margin-top: 40px; }
+.doc-h2 { font-size: 1.35rem; margin: 0 0 10px; }
+.doc-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 8px 0 12px; }
+.doc-list { margin: 0; padding-inline-start: 20px; line-height: 1.9; }
+
+/* Two variants per row on wide screens: /components/card was 9987px tall. */
+.doc-variants {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
+  gap: 14px;
+  margin: 12px 0;
+}
+.doc-variant {
+  margin: 0;
+  border: 1px solid var(--site-card-border);
+  border-radius: var(--radius-md);
+  background: var(--site-card);
+  overflow: hidden;
+  min-width: 0;
+}
+.doc-variant-stage {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 16px;
+  flex-wrap: wrap;
+  /* overflow:auto كان يقصّ tooltips المخططات رأسياً (overflow-x:auto يجعل
+     overflow-y:auto). الأمثلة الآن مرنة العرض، فما نحتاج تمرير داخلي. */
+  overflow: visible;
+  max-width: 100%;
+  padding-bottom: 24px;
+}
+/* Layout blocks are full-width composites, not inline samples. */
+.doc-variant-stage > * { min-width: 0; max-width: 100%; }
+.doc-variant-stage > .sys-header,
+.doc-variant-stage > .sys-hero,
+.doc-variant-stage > .sys-footer,
+.doc-variant-stage > .sys-section,
+.doc-variant-stage > .sys-grid { flex: 1 1 100%; width: 100%; }
+.doc-variant figcaption {
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  color: var(--site-muted);
+  border-top: 1px solid var(--site-card-border);
+}
+
+.doc-props { overflow-x: auto; border: 1px solid var(--site-card-border); border-radius: var(--radius-md); }
+.doc-props table { width: 100%; border-collapse: collapse; font-size: 0.9rem; table-layout: auto; }
+
+/* جداول التوكنات: عمود قيمة ثابت وعمود معاينة محجوز */
+.doc-token-table th:first-child { width: 55%; }
+.doc-token-table--preview { min-width: 640px; }
+.doc-token-table--preview th:nth-child(2) { width: 130px; }
+.doc-token-table--wide th:nth-child(2) { width: 250px; }
+.doc-token-table--preview th:nth-child(3) { width: 210px; }
+.doc-token-table--preview td:nth-child(2) code { white-space: nowrap; }
+
+/* على الجوال نستغنى عن عمود المعاينة بدل سحقه (كان يضغط ``القيمة`` في سطرين) */
+@media (max-width: 640px) {
+  .doc-token-table--preview { min-width: 0; }
+  .doc-token-table--preview th:nth-child(3),
+  .doc-token-table--preview td:nth-child(3) { display: none; }
+  .doc-props th, .doc-props td { padding: 8px; }
+}
+.doc-props th, .doc-props td { text-align: start; padding: 8px 12px; border-bottom: 1px solid var(--site-card-border); vertical-align: top; overflow-wrap: anywhere; }
+.doc-props th { background: var(--site-card-alt); font-weight: 600; }
+.doc-props code { font-size: 0.82rem; white-space: nowrap; }
+.doc-required { color: var(--danger); font-weight: 700; }
+
+/* الحاوية نفسها LTR مثل الكود، وإلا زر النسخ (inline-end) يجلس فوق أول حرف. */
+.doc-code { position: relative; direction: ltr; background: var(--site-code-bg); border: 1px solid var(--site-card-border); border-radius: var(--radius-md); }
+.doc-code pre { margin: 0; padding: 14px 16px; padding-inline-end: 48px; overflow-x: auto; }
+.doc-code code { font-size: 0.85rem; line-height: 1.7; }
+.doc-code-copy { position: absolute; inset-inline-end: 8px; top: 8px; }
+@media (max-width: 640px) {
+  .doc-code-copy.mantine-ActionIcon-root { width: 40px; height: 40px; }
+  /* أهداف لمس دنيا لمدخلات Mantine وأزرار xs/sm على الهاتف */
+  .mantine-Input-input { min-height: 40px; }
+  .mantine-Button-root[data-size="xs"],
+  .mantine-Button-root[data-size="sm"] { min-height: 40px; }
+  .mantine-Checkbox-inner,
+  .mantine-Checkbox-input { width: 24px; height: 24px; }
+  .mantine-Checkbox-body { min-height: 40px; align-items: center; }
+}
+
+/* Code is LTR: without isolation, RTL order turns `<Button />` into `< /Button>`
+   and `TableColumn[]` into `[]TableColumn`. */
+.doc-code pre,
+.doc-code code,
+.doc-props code,
+.doc-token,
+code {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+  font-family: var(--font-mono);
+}
+
+.doc-dodont { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+.doc-do, .doc-dont { padding: 12px 14px; border-radius: var(--radius-md); border: 1px solid var(--site-card-border); background: var(--site-card); }
+.doc-a11y { margin: 6px 0 0; padding-inline-start: 20px; line-height: 1.9; }
+
+.doc-playground { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 12px 0; }
+.doc-playground-stage { border: 1px dashed var(--site-card-border); border-radius: var(--radius-md); padding: 20px; display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; overflow-x: auto; max-width: 100%; min-height: 88px; }
+.doc-playground-controls { display: grid; gap: 10px; align-content: start; grid-template-columns: repeat(auto-fit, minmax(160px, 200px)); }
+
+.doc-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.doc-cat { border: 1px solid var(--site-card-border); border-radius: var(--radius-md); padding: 14px; background: var(--site-card); }
+.doc-cat-link { font-size: 0.85rem; }
+.doc-hero-link { display: inline-block; padding-block: 4px; min-height: 32px; }
+@media (max-width: 640px) { .doc-hero-link { min-height: 40px; padding-block: 8px; } }
+@media (max-width: 640px) {
+  .doc-cat-link { display: inline-flex; align-items: center; min-height: 40px; padding-block: 6px; }
+}
+
+/* Search: centred modal with overlay + focus trap (was a floating Dialog). */
+.doc-search-box { padding: 10px 10px 4px; }
+.doc-search-results { padding: 4px 6px 8px; }
+.doc-search-result { display: block; padding: 10px 12px; border-radius: 10px; text-decoration: none; color: var(--site-fg); border: 1px solid transparent; transition: background .12s ease, border-color .12s ease; }
+.doc-search-result:hover { background: var(--site-card-alt); border-color: var(--site-card-border); }
+.doc-search-result.is-active { background: var(--site-accent-soft); border-color: var(--site-accent); box-shadow: 0 0 0 1px var(--site-accent); }
+.doc-search-result mark { background: color-mix(in srgb, var(--site-accent) 24%, transparent); color: inherit; border-radius: 3px; padding: 0 2px; font-weight: 700; }
+.doc-search-result mark { background: color-mix(in srgb, var(--site-accent) 24%, transparent); color: inherit; border-radius: 3px; padding: 0 2px; font-weight: 700; }
+.doc-search-meta { font-size: 0.72rem; color: var(--site-muted); }
+.doc-search-hint { padding: 8px 12px; font-size: 0.72rem; color: var(--site-muted); border-top: 1px solid var(--site-card-border); display: flex; gap: 12px; }
+
+.doc-toc { padding: 12px 14px; border: 1px solid var(--site-card-border); border-radius: var(--radius-md); background: var(--site-card); }
+.doc-toc ul { margin: 0; padding-inline-start: 18px; columns: 2; line-height: 1.9; }
+.doc-toc a { color: var(--site-accent-strong); text-decoration: none; display: inline-block; padding-block: 2px; }
+@media (max-width: 640px) {
+  /* روابط الفهرس تبقى أهداف لمس مريحة */
+  .doc-toc li { margin-block: 2px; }
+  .doc-toc a { padding-block: 7px; padding-inline: 8px; min-height: 40px; display: inline-flex; align-items: center; }
+  /* جدول الخصائص → بطاقات على الهاتف */
+  .doc-props table,
+  .doc-props thead,
+  .doc-props tbody,
+  .doc-props tr,
+  .doc-props th,
+  .doc-props td { display: block; width: 100%; box-sizing: border-box; }
+  .doc-props thead { display: none; }
+  .doc-props tr { border: 1px solid var(--site-card-border); border-radius: var(--radius-md); margin-bottom: 10px; padding: 10px 12px; background: var(--site-card); }
+  .doc-props td { padding: 4px 0; border: none; font-size: .85rem; }
+  .doc-props td code { font-size: .8rem; }
+  .doc-props td:nth-child(1)::before { content: "الخاصية"; }
+  .doc-props td:nth-child(2)::before { content: "النوع"; }
+  .doc-props td:nth-child(3)::before { content: "الافتراضي"; }
+  .doc-props td:nth-child(4)::before { content: "الوصف"; }
+  .doc-props td::before { display: block; font-size: .68rem; color: var(--site-muted); margin-bottom: 2px; font-weight: 600; }
+}
+.doc-toc a:hover { text-decoration: underline; }
+
+.doc-swatches { display: grid; gap: 14px; }
+.doc-swatch-row { display: grid; gap: 6px; }
+.doc-swatch-strip { display: grid; grid-template-columns: repeat(10, 1fr); border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--site-card-border); }
+.doc-swatch { height: 64px; display: flex; align-items: flex-end; justify-content: center; min-width: 0; }
+/* هيكس 9.92px كان أصغر من أي حد قراءة مقبول */
+.doc-swatch span { font-size: 0.72rem; line-height: 1.4; padding: 3px 4px; background: color-mix(in srgb, var(--site-bg) 90%, transparent); color: var(--site-fg); width: 100%; text-align: center; }
+
+.doc-role-group { margin-top: 16px; }
+.doc-role-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 10px; }
+.doc-role { display: flex; align-items: center; gap: 10px; padding: 8px; border: 1px solid var(--site-card-border); border-radius: var(--radius-sm); background: var(--site-card); min-width: 0; }
+.doc-role > div { min-width: 0; }
+.doc-role-chip { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--site-card-border); display: inline-block; flex: 0 0 auto; }
+
+/* ---------- جدول التوكنات: معاينات بصرية ---------- */
+.doc-token-preview { width: 200px; max-width: 200px; overflow: hidden; }
+.doc-type-sample { display: block; line-height: 1.1; color: var(--site-fg); max-width: 100%; overflow-wrap: anywhere; }
+/* داخل جدول التوكنات نبقيه سطرًا واحدًا (المساحة محجوزة) */
+.doc-token-preview .doc-type-sample { white-space: nowrap; }
+.doc-space-bar { display: block; height: 12px; min-width: 2px; border-radius: 3px; background: var(--site-accent); }
+.doc-shape-sample { display: block; width: 76px; height: 40px; background: var(--site-card-alt); border: 1px solid var(--site-card-border); }
+.doc-elev-sample {
+  display: block; width: 76px; height: 36px; margin-block: 6px;
+  border-radius: var(--radius-sm); background: var(--site-card);
+  border: 1px solid var(--site-card-border);
+}
+.doc-motion-track {
+  position: relative; display: block; width: 100%; height: 12px; overflow: hidden;
+  border-radius: 999px; background: var(--site-card-alt); border: 1px solid var(--site-card-border);
+}
+.doc-motion-dot {
+  position: absolute; top: 2px; inset-inline-start: 0;
+  width: 8px; height: 8px; border-radius: 50%; background: var(--site-accent);
+  animation-name: doc-motion-run; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  animation-iteration-count: infinite; animation-direction: alternate;
+}
+@keyframes doc-motion-run { from { inset-inline-start: 0; } to { inset-inline-start: calc(100% - 8px); } }
+[dir="rtl"] .doc-motion-dot { animation-name: doc-motion-run-rtl; }
+@keyframes doc-motion-run-rtl { from { inset-inline-start: 0; } to { inset-inline-start: calc(100% - 8px); } }
+@media (prefers-reduced-motion: reduce) { .doc-motion-dot { animation: none; } }
+
+/* صبغة اللون داخل جداول التوكنات: صف flex مضبوط بدل inline-block فوق baseline النص */
+.doc-token-value { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; }
+.doc-token-value code { white-space: nowrap; }
+.doc-swatch-chip {
+  width: 18px; height: 18px; flex: none; border-radius: 5px;
+  border: 1px solid color-mix(in srgb, var(--site-fg) 22%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--site-bg) 55%, transparent);
+  display: inline-block; vertical-align: middle;
+}
+
+.doc-type-list { display: grid; gap: 10px; }
+.doc-type-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding-bottom: 8px; border-bottom: 1px solid var(--site-card-border); }
+.doc-type-row > * { min-width: 0; }
+
+.doc-type-meta { text-align: end; }
+
+.doc-scale-list { display: grid; gap: 8px; }
+.doc-scale-row { display: grid; grid-template-columns: 180px 1fr auto; gap: 12px; align-items: center; }
+.doc-scale-bar { height: 14px; background: var(--site-accent); border-radius: 4px; min-width: 2px; margin-inline-start: 0; }
+
+.doc-shape-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 120px), 1fr)); gap: 14px; }
+.doc-shape { display: grid; gap: 6px; justify-items: center; }
+.doc-shape-box { width: 96px; height: 64px; background: var(--site-card-alt); border: 1px solid var(--site-card-border); }
+
+.doc-elev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); gap: 18px; }
+.doc-elev { display: grid; gap: 8px; justify-items: center; }
+.doc-elev-box { width: 110px; height: 64px; background: var(--site-card); border-radius: var(--radius-md); }
+
+.doc-motion-track { position: relative; width: 100%; height: 12px; overflow: hidden; border-radius: 999px; background: var(--site-card-alt); border: 1px solid var(--site-card-border); }
+.doc-motion-demo { position: absolute; inset-block: 0; inset-inline-start: 0; width: 40px; background: var(--site-accent); border-radius: 999px; animation: doc-slide 1.2s ease-in-out infinite alternate; }
+@keyframes doc-slide { from { inset-inline-start: 0; } to { inset-inline-start: calc(100% - 40px); } }
+
+.doc-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.doc-form-grid > div { min-width: 0; }
+.doc-form-grid input::placeholder { color: var(--site-muted); opacity: 1; }
+.doc-form-grid .mantine-TextInput-leftSection { color: var(--site-muted); }
+.doc-form-grid .mantine-TextInput-label { unicode-bidi: isolate; }
+.doc-form-grid .mantine-TextInput-required { color: var(--danger); margin-inline-start: 2px; }
+.theme-root :is(.mantine-Input-input, .mantine-TextInput-input, .mantine-Textarea-input, .mantine-Select-input):focus,
+.theme-root :is(.mantine-Input-input, .mantine-TextInput-input, .mantine-Textarea-input, .mantine-Select-input):focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: var(--site-accent) !important;
+}
+.theme-root :is(.mantine-Checkbox-input, .mantine-Radio-input):focus-visible {
+  outline: none;
+  border-color: var(--site-accent);
+}
+.theme-root .mantine-Switch-input:focus-visible { outline: none; }
+
+.doc-notfound { display: grid; gap: 12px; justify-items: start; padding: 24px 0; max-width: 720px; }
+.doc-notfound-code { font-size: 3.5rem; font-weight: 800; line-height: 1; color: var(--site-muted); }
+.doc-notfound-link {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px;
+  border: 1px solid var(--site-card-border); border-radius: var(--radius-sm);
+  background: var(--site-card); color: var(--site-fg); text-decoration: none;
+  font-size: 0.9rem; font-weight: 600;
+}
+.doc-notfound-link:hover { border-color: var(--site-accent); color: var(--site-accent-strong); }
+
+@media (max-width: 1024px) {
+  .doc-layout { grid-template-columns: 1fr; }
+  .doc-sidebar-desktop { display: none; }
+  .doc-nav-toggle { display: inline-flex; }
+  .doc-search-trigger { min-width: 0; }
+  .doc-search-trigger span, .doc-search-trigger kbd { display: none; }
+  .doc-playground { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .doc-two-col, .doc-dodont, .doc-form-grid { grid-template-columns: 1fr; }
+  .doc-title { font-size: 1.6rem; }
+  .doc-main { padding: 20px 16px 72px; }
+  .doc-scale-row { grid-template-columns: 120px 1fr; }
+  .doc-scale-row > :last-child { display: none; }
+  .doc-toc ul { columns: 1; }
+}
+
+.sys-option-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.sys-option-card { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px; border: 1px solid var(--site-card-border); border-radius: var(--radius-lg); background: var(--site-card); cursor: pointer; transition: border-color .15s ease, background .15s ease, transform .15s ease; }
+.sys-option-card:hover { transform: translateY(-1px); }
+.sys-option-card.is-selected { border-color: var(--site-accent); background: var(--site-accent-soft); }
+.sys-option-icon { color: var(--site-accent-strong); }
+.sys-file-field { display: grid; gap: 6px; }
+
+/* معرض الأيقونات */
+.doc-icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; width: 100%; }
+.doc-icon-cell {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 10px 6px; border: 1px solid var(--site-card-border); border-radius: var(--radius-sm);
+  background: var(--site-card); color: var(--site-fg); min-width: 0;
+}
+.doc-icon-name { font-size: .74rem; color: var(--site-muted); direction: ltr; text-align: center; word-break: break-all; line-height: 1.2; }
+
+@media (prefers-reduced-motion: reduce) {
+  .doc-main, .doc-motion-demo { animation: none !important; }
+  * { scroll-behavior: auto !important; }
+}
+
+/* الجوال: اسم التوكن الطويل يلتف (فلا يدفع عمود القيمة)، والقيمة القصيرة
+   (hex/px) تبقى في سطر واحد، وقيم الظلال فقط تلتف. */
+@media (max-width: 640px) {
+  .doc-token-table th:first-child { width: auto; }
+  .doc-token-table td:first-child code { white-space: normal; overflow-wrap: anywhere; }
+  .doc-token-value { max-width: 100%; }
+  .doc-token-value code { white-space: nowrap; }
+  .doc-token-value code.doc-token-code--wrap { white-space: normal !important; overflow-wrap: anywhere; }
+}
+
+/* ===== Search dialog: top-aligned command palette + site tokens (dark/light) ===== */
+.doc-search-modal .mantine-Modal-inner { align-items: flex-start; padding-top: 8vh; }
+.doc-search-modal .mantine-Modal-content {
+  background: var(--site-card);
+  color: var(--site-fg);
+  border: 1px solid var(--site-card-border);
+  box-shadow: var(--site-shadow-lg, 0 20px 60px rgba(0, 0, 0, 0.35));
+}
+.doc-search-modal .mantine-Modal-header {
+  background: var(--site-card);
+  color: var(--site-fg);
+  border-bottom: 1px solid var(--site-card-border);
+}
+.doc-search-modal .mantine-Modal-title { color: var(--site-fg); font-weight: 700; }
+.doc-search-modal .mantine-TextInput-input {
+  background: var(--site-input-bg, var(--site-bg));
+  color: var(--site-fg);
+  border-color: var(--site-card-border);
+}
+.doc-search-modal .mantine-TextInput-input::placeholder { color: var(--site-muted); }
+.doc-search-modal .mantine-ScrollArea-viewport { background: var(--site-card); }
+.doc-search-modal .mantine-Modal-body { background: var(--site-card); color: var(--site-fg); padding: 0; }
+.doc-search-modal .mantine-Input-wrapper { background: transparent; }

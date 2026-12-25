@@ -1,0 +1,11 @@
+{
+  "elevation": {
+    "$type": "dimension",
+    "level0": { "$value": "none" },
+    "level1": { "$value": "{shadow.level1}" },
+    "level2": { "$value": "{shadow.level2}" },
+    "level3": { "$value": "{shadow.level3}" },
+    "level4": { "$value": "{shadow.level4}" },
+    "level5": { "$value": "{shadow.level5}" }
+  }
+}

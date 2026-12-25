@@ -1,0 +1,54 @@
+{
+  "space": {
+    "$type": "dimension",
+    "0": { "$value": "0px" },
+    "1": { "$value": "4px" },
+    "2": { "$value": "8px" },
+    "3": { "$value": "12px" },
+    "4": { "$value": "16px" },
+    "5": { "$value": "20px" },
+    "6": { "$value": "24px" },
+    "7": { "$value": "28px" },
+    "8": { "$value": "32px" },
+    "9": { "$value": "36px" },
+    "10": { "$value": "40px" },
+    "12": { "$value": "48px" },
+    "14": { "$value": "56px" },
+    "16": { "$value": "64px" }
+  },
+  "radius": {
+    "$type": "dimension",
+    "none": { "$value": "0px" },
+    "xs": { "$value": "8px" },
+    "sm": { "$value": "10px" },
+    "md": { "$value": "14px" },
+    "lg": { "$value": "16px" },
+    "xl": { "$value": "24px" },
+    "full": { "$value": "9999px" }
+  },
+  "shadow": {
+    "$type": "dimension",
+    "level1": { "$value": "0 1px 2px rgba(6,18,39,.05), 0 1px 3px rgba(6,18,39,.07)" },
+    "level2": { "$value": "0 4px 10px -6px rgba(6,18,39,.14), 0 2px 6px rgba(6,18,39,.06)" },
+    "level3": { "$value": "0 14px 34px -14px rgba(6,18,39,.20)" },
+    "level4": { "$value": "0 28px 60px -28px rgba(6,18,39,.32)" },
+    "level5": { "$value": "0 34px 70px -34px rgba(6,18,39,.45)" }
+  },
+  "motion": {
+    "$type": "duration",
+    "instant": { "$value": "90ms" },
+    "fast": { "$value": "110ms" },
+    "standard": { "$value": "180ms" },
+    "entrance": { "$value": "260ms" },
+    "hero": { "$value": "420ms" }
+  },
+  "z": {
+    "$type": "dimension",
+    "base": { "$value": "0" },
+    "dropdown": { "$value": "1000" },
+    "sticky": { "$value": "1100" },
+    "overlay": { "$value": "1200" },
+    "modal": { "$value": "1300" },
+    "toast": { "$value": "1400" }
+  }
+}

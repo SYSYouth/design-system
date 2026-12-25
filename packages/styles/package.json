@@ -1,0 +1,36 @@
+{
+  "name": "@sys/styles",
+  "version": "3.0.0",
+  "description": "SYS Design System — CSS layer (foundations, themes, components). Framework-agnostic.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SYSYouth/design-system.git",
+    "directory": "packages/styles"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "*.css",
+    "README.md"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": "./index.css",
+    "./index.css": "./index.css",
+    "./foundations.css": "./foundations.css",
+    "./themes.css": "./themes.css",
+    "./components.css": "./components.css"
+  },
+  "keywords": [
+    "design-system",
+    "css",
+    "rtl",
+    "arabic",
+    "sys"
+  ]
+}

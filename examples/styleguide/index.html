@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SYS Youth" />
+    <meta property="og:description" content="مبادرة شبابية مصرية لصناعة الأثر." />
+    <meta property="og:locale" content="ar_EG" />
+    <meta name="description" content="SYS Youth — مبادرة شبابية مصرية لصناعة الأثر." />
+    <link id="favicon" rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon-light.svg" />
+    <link id="apple-icon" rel="apple-touch-icon" href="/assets/favicon-light.svg" />
+    <title>Design System</title>
+    <script>
+      // طبّق الوضع المحفوظ قبل أول رسم — يمنع وميض الخلفية الفاتحة لمستخدم الوضع الداكن.
+      (function () {
+        try {
+          var stored = localStorage.getItem("sys-mode");
+          var mode =
+            stored === "light" || stored === "dark"
+              ? stored
+              : window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          var root = document.documentElement;
+          root.dataset.pendingMode = mode;
+          root.style.colorScheme = mode;
+          var icon = mode === "dark" ? "/assets/favicon-dark.svg" : "/assets/favicon-light.svg";
+          document.getElementById("favicon").setAttribute("href", icon);
+          document.getElementById("apple-icon").setAttribute("href", icon);
+          document
+            .querySelector('meta[name="theme-color"]')
+            .setAttribute("content", mode === "dark" ? "#061227" : "#ffffff");
+        } catch (e) {
+          /* التخزين مقفول — نكمل بالوضع الافتراضي */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

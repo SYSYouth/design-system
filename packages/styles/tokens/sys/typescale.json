@@ -1,0 +1,274 @@
+{
+  "typescale": {
+    "display-large": {
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{space.16}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{space.16}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": 700
+      },
+      "font-family": {
+        "$type": "fontFamily",
+        "$value": "{typeface.brand}"
+      }
+    },
+    "display-medium": {
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{space.14}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{space.14}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": 700
+      },
+      "font-family": {
+        "$type": "fontFamily",
+        "$value": "{typeface.brand}"
+      }
+    },
+    "display-small": {
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{space.12}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{space.12}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": 700
+      },
+      "font-family": {
+        "$type": "fontFamily",
+        "$value": "{typeface.brand}"
+      }
+    },
+    "headline-large": {
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{space.10}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{space.12}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": 700
+      },
+      "font-family": {
+        "$type": "fontFamily",
+        "$value": "{typeface.brand}"
+      }
+    },
+    "headline-medium": {
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{space.8}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{space.10}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": 700
+      },
+      "font-family": {
+        "$type": "fontFamily",
+        "$value": "{typeface.brand}"
+      }
+    },
+    "headline-small": {
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{space.6}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{space.8}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": 700
+      },
+      "font-family": {
+        "$type": "fontFamily",
+        "$value": "{typeface.brand}"
+      }
+    },
+    "title-large": {
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{space.5}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{space.8}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": 600
+      },
+      "font-family": {
+        "$type": "fontFamily",
+        "$value": "{typeface.brand}"
+      }
+    },
+    "title-medium": {
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{space.4}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{space.6}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": 600
+      },
+      "font-family": {
+        "$type": "fontFamily",
+        "$value": "{typeface.brand}"
+      }
+    },
+    "title-small": {
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{space.3}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{space.6}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": 600
+      },
+      "font-family": {
+        "$type": "fontFamily",
+        "$value": "{typeface.brand}"
+      }
+    },
+    "body-large": {
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{space.4}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{space.8}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "font-family": {
+        "$type": "fontFamily",
+        "$value": "{typeface.plain}"
+      }
+    },
+    "body-medium": {
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{space.3}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{space.7}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "font-family": {
+        "$type": "fontFamily",
+        "$value": "{typeface.plain}"
+      }
+    },
+    "body-small": {
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{space.3}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{space.5}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "font-family": {
+        "$type": "fontFamily",
+        "$value": "{typeface.plain}"
+      }
+    },
+    "label-large": {
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{space.3}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{space.6}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": 500
+      },
+      "font-family": {
+        "$type": "fontFamily",
+        "$value": "{typeface.plain}"
+      }
+    },
+    "label-medium": {
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{space.3}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{space.5}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": 500
+      },
+      "font-family": {
+        "$type": "fontFamily",
+        "$value": "{typeface.plain}"
+      }
+    },
+    "label-small": {
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{space.3}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{space.4}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": 500
+      },
+      "font-family": {
+        "$type": "fontFamily",
+        "$value": "{typeface.plain}"
+      }
+    }
+  }
+}
