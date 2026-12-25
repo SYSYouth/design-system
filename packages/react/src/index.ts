@@ -86,7 +86,10 @@ export type { DrawerProps } from "./components/feedback/Drawer";
 export { Divider, Avatar, Search } from "./components/data/Primitives";
 export type { DividerProps, AvatarProps, SearchProps } from "./components/data/Primitives";
 
+export { ChartFrame } from "./components/data/ChartFrame";
 export type { ChartFrameProps, ChartLegendItem } from "./components/data/ChartFrame";
+export { AreaChart, BarChart, DonutChart, LineChart, PieChart, ScatterChart, Sparkline } from "./charts";
+export type { AreaChartSeries, BarChartSeries, LineChartSeries, DonutChartCell, PieChartCell } from "./charts";
 
 export { iconMap, getIcon, Icon, iconSizes, getIconSize } from "./icons";
 export type { IconName, IconSizeKey } from "./icons";
@@ -117,23 +120,34 @@ export { EventCard } from "./components/domain/Event";
 export type { EventProps } from "./components/domain/Event";
 export { MemberProfile } from "./components/domain/Member";
 export type { MemberProps } from "./components/domain/Member";
+export { TaskBoard } from "./components/domain/TaskBoard";
 export type { TaskBoardProps, Task } from "./components/domain/TaskBoard";
 export { PointsLedger, PointsBadge } from "./components/domain/Points";
 export { PartnershipCard, PartnershipRequestForm } from "./components/domain/Partnership";
 export type { PartnershipProps, PartnershipRequestFormProps } from "./components/domain/Partnership";
+export { CoursePlayer } from "./components/domain/CoursePlayer";
 export type { CoursePlayerProps, Lesson } from "./components/domain/CoursePlayer";
+export { RoleManager } from "./components/domain/RoleManager";
 export type { RoleManagerProps, Role } from "./components/domain/RoleManager";
+export { PerformanceChart } from "./components/domain/PerformanceChart";
 export type { PerformanceChartProps } from "./components/domain/PerformanceChart";
+export { ContentImporter } from "./components/domain/ContentImporter";
 export type { ContentImporterProps } from "./components/domain/ContentImporter";
+export { AuditLog } from "./components/domain/AuditLog";
 export type { AuditLogProps, AuditEntry } from "./components/domain/AuditLog";
+export { SettingsPage } from "./components/domain/SettingsPage";
 export type { SettingsPageProps } from "./components/domain/SettingsPage";
 export type { PointsLedgerProps, PointsEntry } from "./components/domain/Points";
+export { CourseCard } from "./components/domain/Course";
 export type { CourseProps } from "./components/domain/Course";
+export { MediaLibrary } from "./components/domain/Media";
 export type { MediaLibraryProps, MediaItem } from "./components/domain/Media";
 export { NotificationBell } from "./components/domain/Notification";
 export type { NotificationBellProps, Notification } from "./components/domain/Notification";
+export { AdminPanel } from "./components/admin/AdminPanel";
 export type { AdminPanelProps, AdminUser } from "./components/admin/AdminPanel";
 export type { RichEditorProps, MentionUser } from "./components/forms/RichEditor";
+export { VolunteerForm } from "./components/forms/VolunteerForm";
 export type { VolunteerFormProps, VolunteerValues, VolunteerMode } from "./components/forms/VolunteerForm";
 // المكوّنات الثقيلة (AdminPanel, CoursePlayer, VolunteerForm, ...) لها نقاط دخول
 // مستقلة حتى لا تدخل الحزمة الأساسية: @sys/react/volunteer-form مثلًا.

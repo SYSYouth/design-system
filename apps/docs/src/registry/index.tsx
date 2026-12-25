@@ -1209,6 +1209,14 @@ export const registry: DocPage[] = [
       a11y: ["—"],
     },
     {
+      name: "isShortEgyptianMobile",
+      purpose: "يكشف رقم موبايل مصري ناقص خانة (10 أرقام بدل 11).",
+      props: [{ name: "value", type: "string", required: true, desc: "الرقم." }],
+      variants: [v("util", <Text fz="sm">{"isShortEgyptianMobile('0102651076') → true"}</Text>)],
+      code: `isShortEgyptianMobile("0102651076");`,
+      a11y: ["—"],
+    },
+    {
       name: "normalizePhone",
       purpose: "تطبيع رقم الهاتف.",
       props: [{ name: "value", type: "string", required: true, desc: "الرقم." }],
