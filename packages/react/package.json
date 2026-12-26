@@ -9,7 +9,7 @@
     "directory": "packages/react"
   },
   "type": "module",
-  "module": "./src/index.ts",
+  "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
     "dist"
@@ -18,11 +18,11 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./src/index.ts"
+      "import": "./dist/index.js"
     },
     "./volunteer-form": {
       "types": "./dist/volunteer-form.d.ts",
-      "import": "./src/volunteer-form.ts"
+      "import": "./dist/volunteer-form.js"
     }
   },
   "engines": {

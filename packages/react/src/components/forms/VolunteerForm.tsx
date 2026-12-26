@@ -462,7 +462,7 @@ export function VolunteerForm({ mode = "general", committees = VOLUNTEER_COMMITT
     setNotice(
       missing.length === 1
         ? `الحقل الناقص: ${fieldListLabel(missing)} — الرسالة ظاهرة تحته، كمّله وكمّل.`
-        : `الحقول الناقصة (${missing.length}): ${fieldListLabel(missing)} — الرسائل ظاهرة تحت كل حقل، كمّلها وكمّل.`,
+        : `الحقل الناقص: ${fieldListLabel(missing)} (${missing.length} حقول) — الرسائل ظاهرة تحت كل حقل، كمّلها وكمّل.`,
     );
   };
 

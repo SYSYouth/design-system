@@ -1969,7 +1969,7 @@ input[type='number'].sys-input::-webkit-inner-spin-button { -webkit-appearance: 
 }
 .sys-file-drop:hover { border-color: var(--site-accent); background: var(--site-accent-soft); color: var(--site-accent-strong); }
 .sys-file-drop.is-filled { border-style: solid; background: var(--site-card); }
-.sys-file-drop.is-invalid { border-color: var(--danger, #dc2626); }
+.sys-file-drop.is-invalid { border-color: var(--danger); }
 .sys-file-drop-img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .sys-file-drop-empty { display: grid; justify-items: center; gap: 4px; padding: 10px; text-align: center; }
 .sys-file-drop-empty strong { color: var(--site-fg); font-size: var(--text-sm); }
@@ -2681,7 +2681,7 @@ input[type='number'].sys-input::-webkit-inner-spin-button { -webkit-appearance: 
   inset: 0;
   border: 0;
   padding: 0;
-  background: rgba(2, 6, 23, 0.55);
+  background: var(--sys-overlay-strong);
   backdrop-filter: blur(2px);
   z-index: calc(var(--z-sticky) + 10);
   cursor: pointer;
