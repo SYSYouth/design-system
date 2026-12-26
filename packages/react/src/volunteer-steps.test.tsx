@@ -1,8 +1,7 @@
 import { describe, it, expect } from "vitest";
 import userEvent from "@testing-library/user-event";
 import { render, screen } from "./test-utils";
-import { VolunteerForm } from "./index";
-
+import { VolunteerForm } from "./volunteer-form";
 const base = {
   fullName: "أحمد علي محمد",
   bornInEgypt: "yes" as const,
@@ -47,6 +46,11 @@ describe("VolunteerForm step navigation", () => {
     expect(await screen.findByText(/الصورة الشخصية مطلوبة/)).toBeInTheDocument();
     // التنبيه نفسه لازم يسمّي الحقل الناقص، مش يقول «فيه حقول ناقصة» بس.
     expect(screen.getAllByText(/الصورة الشخصية/).length).toBeGreaterThan(0);
-    expect(screen.getAllByRole("alert").some((el) => el.textContent?.includes("الحقل الناقص"))).toBe(true);
+    const summary = screen.getAllByRole("alert").find((el) =>
+      /الحقل الناقص|الحقول الناقصة/.test(el.textContent ?? "")
+    );
+    expect(summary).toBeDefined();
+    expect(summary).toHaveTextContent("الصورة الشخصية");
+
   });
 });

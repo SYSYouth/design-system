@@ -2,7 +2,20 @@ import { describe, it, expect } from "vitest";
 import React from "react";
 import { render } from "@testing-library/react";
 import axe from "axe-core";
-import { SysProvider, Accordion, Alert, Breadcrumb, Steps, AdvancedTable, PerformanceChart, AuditLog, Combobox, AdminPanel, RichEditor } from "@sys/react";
+import {
+  SysProvider,
+  Accordion,
+  Alert,
+  Breadcrumb,
+  Steps,
+  AdvancedTable,
+  Combobox,
+  RichEditor,
+} from "@sys/react";
+
+import { PerformanceChart } from "./components/domain/PerformanceChart";
+import { AuditLog } from "./components/domain/AuditLog";
+import { AdminPanel } from "./components/admin/AdminPanel";
 
 async function check(component: React.ReactNode) {
   const { container } = render(<SysProvider>{component}</SysProvider>);

@@ -58,8 +58,8 @@ export function EditableTable({ columns, rows, onChange, onSaveRow, onDeleteRow,
   const canDelete = permission === "admin";
   const canAdd = permission === "admin" || permission === "editor";
 
-  const actionWidth = canDelete ? 190 : 110;
-  const actionMinWidth = canDelete ? 110 : 90;
+  const actionWidth = canDelete ? 224 : 180;
+  const actionMinWidth = canDelete ? 200 : 160;
 
   const [widths, setWidths] = useState<Record<string, number>>(() => {
     const w: Record<string, number> = {};
@@ -191,13 +191,13 @@ export function EditableTable({ columns, rows, onChange, onSaveRow, onDeleteRow,
 
   return (
     <div className={`sys-editable-table ${className ?? ""}`}>
-      <Group justify="space-between" p="xs" style={{ borderBottom: "1px solid var(--site-card-border)" }}>
+      <Group className="sys-table-toolbar" justify="space-between" p="12px" style={{ borderBottom: "1px solid var(--site-card-border)" }}>
         {canAdd && <Button type="button" size="sm" onClick={handleAdd}>+ إضافة صف</Button>}
         <Text fz="xs" c="dimmed">{permission === "viewer" ? "وضع قراءة فقط" : "وضع تحرير"}</Text>
       </Group>
       {error && <div className="sys-editable-error">{error}</div>}
       <ScrollArea>
-        <MTable highlightOnHover withTableBorder withRowBorders verticalSpacing="sm" fz="sm" style={{ width: "100%", tableLayout: "fixed" }}>
+        <MTable highlightOnHover withTableBorder withRowBorders className="sys-react-table" fz="14px" style={{ width: "100%", tableLayout: "fixed" }}>
           <MTable.Thead>
             <MTable.Tr>
               {columns.map((c) => (

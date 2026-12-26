@@ -18,7 +18,7 @@ export const Modal = ({ open, onClose, title, children, className, size = "md", 
     title={title}
     radius="lg"
     className={className}
-    size={size}
+    size={{ sm: 400, md: 560, lg: 720, xl: 960 }[size]}
     zIndex={zIndex}
     centered
     closeButtonProps={{ "aria-label": "إغلاق" }}

@@ -59,17 +59,17 @@ export const Search = React.forwardRef<HTMLInputElement, SearchProps>(
       <TextInput
         ref={ref}
         id={inputId}
-        type="search"
+        type="search" size="md"
         placeholder={placeholder}
         aria-label={placeholder}
         dir={dir ?? "rtl"}
         value={value}
         onChange={onChange}
-        leftSection={<Icon name="search" size={16} />}
+        leftSection={<Icon name="search" size={20} />}
         rightSection={
           value ? (
-            <ActionIcon variant="subtle" onClick={onClear} aria-label="مسح البحث">
-              <Icon name="x" size={14} />
+            <ActionIcon size={32} variant="subtle" onClick={onClear} aria-label="مسح البحث">
+              <Icon name="x" size={16} />
             </ActionIcon>
           ) : undefined
         }

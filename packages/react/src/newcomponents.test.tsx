@@ -1,8 +1,19 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "./test-utils";
 import React from "react";
-import { Accordion, Alert, Breadcrumb, Steps, Upload, Combobox, AdvancedTable, SchemaForm, PerformanceChart, AuditLog } from "./index";
+import {
+  Accordion,
+  Alert,
+  Breadcrumb,
+  Steps,
+  Upload,
+  Combobox,
+  AdvancedTable,
+  SchemaForm,
+} from "./index";
 
+import { PerformanceChart } from "./components/domain/PerformanceChart";
+import { AuditLog } from "./components/domain/AuditLog";
 describe("New components", () => {
   it("Accordion renders", () => {
     render(<Accordion items={[{ id: "1", title: "T", content: "C" }]} />);

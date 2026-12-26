@@ -68,16 +68,16 @@ dialog { margin: auto; }
 /* ---------- Type scale (fluid · clamp · RTL-native) ---------- */
 :root {
   /* الحد الأدنى 12px لأي نص، والتلميحات ≥13px، ونص المتن 16px حسب قوانين التصميم */
-  --text-2xs: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);  /* eyebrows, codes — 12–13px */
-  --text-xs:  clamp(0.8125rem, 0.78rem + 0.12vw, 0.875rem); /* tags, hints — 13–14px */
-  --text-sm:  clamp(0.875rem, 0.84rem + 0.15vw, 0.9375rem); /* labels, chips — 14–15px */
-  --text-md:  clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);     /* body-default — 16–17px */
-  --text-base: clamp(1.0625rem, 1.02rem + 0.2vw, 1.125rem);
-  --text-lg:  clamp(1.125rem, 1.06rem + 0.2vw, 1.1875rem);  /* card titles */
-  --text-xl:  clamp(1.3rem, 1.22rem + 0.3vw, 1.45rem);      /* panel titles */
-  --text-2xl: clamp(1.45rem, 1.36rem + 0.4vw, 1.65rem);
-  --text-3xl: clamp(1.45rem, 3.4vw, 2.05rem);  /* section h2 */
-  --text-hero: clamp(1.85rem, 5vw, 3rem);      /* h1 */
+  --text-2xs: 0.75rem;  /* eyebrows, codes — 12–13px */
+  --text-xs:  0.8125rem; /* tags, hints — 13–14px */
+  --text-sm:  0.875rem; /* labels, chips — 14–15px */
+  --text-md:  1rem;     /* body-default — 16–17px */
+  --text-base: 1.125rem;
+  --text-lg:  1.125rem;  /* card titles */
+  --text-xl:  1.375rem;      /* panel titles */
+  --text-2xl: 1.625rem;
+  --text-3xl: var(--sys-heading-h2);  /* section h2 */
+  --text-hero: var(--sys-heading-h1);      /* h1 */
 }
 
 /* ---------- Radius ---------- */
@@ -225,3 +225,21 @@ dialog { margin: auto; }
    Component tokens live in components.css (color/glass/status).
    No component rules inside :root.
    =========================================================== */
+
+
+/* Stage 8 - Typography scale */
+:root {
+  --sys-heading-h1: clamp(2rem, 4vw, 3rem);
+  --sys-heading-h2: clamp(1.625rem, 3vw, 2.25rem);
+  --sys-heading-h3: clamp(1.375rem, 2.4vw, 1.75rem);
+  --sys-heading-h4: clamp(1.125rem, 1.8vw, 1.375rem);
+  --sys-heading-h5: 1rem;
+  --sys-heading-h6: 0.875rem;
+
+  --sys-font-body: var(--text-md);
+  --sys-font-secondary: var(--text-sm);
+  --sys-font-caption: var(--text-2xs);
+
+  --sys-line-heading: 1.35;
+  --sys-line-body: 1.7;
+}

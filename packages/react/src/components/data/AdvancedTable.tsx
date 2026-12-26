@@ -54,11 +54,11 @@ export function AdvancedTable({ columns, rows, pageSize = 10, selectable, onBulk
   };
 
   const colWidth = (c: Column) => c.width ?? (c.filterable ? 180 : 150);
-  const selectW = 44;
+  const selectW = 48;
 
   return (
     <div className={`sys-adv-table ${className ?? ""}`}>
-      <Group justify="space-between" mb="sm" wrap="wrap" gap="xs">
+      <Group className="sys-table-toolbar" justify="space-between" mb="sm" wrap="wrap">
         <Group gap="xs" wrap="wrap">
           {selectable && selected.size > 0 && (
             <>
@@ -71,7 +71,7 @@ export function AdvancedTable({ columns, rows, pageSize = 10, selectable, onBulk
         <Button type="button" size="sm" variant="outline" onClick={exportCSV}>تصدير CSV</Button>
       </Group>
       <ScrollArea>
-        <MTable highlightOnHover withTableBorder withRowBorders verticalSpacing="sm" fz="sm" style={{ width: "100%", minWidth: (selectable ? selectW : 0) + columns.reduce((a, c) => a + colWidth(c), 0) }}>
+        <MTable highlightOnHover withTableBorder withRowBorders className="sys-react-table" fz="14px" style={{ width: "100%", minWidth: (selectable ? selectW : 0) + columns.reduce((a, c) => a + colWidth(c), 0) }}>
           <MTable.Thead>
             <MTable.Tr>
               {selectable && (
@@ -134,7 +134,7 @@ export function AdvancedTable({ columns, rows, pageSize = 10, selectable, onBulk
           </MTable.Tbody>
         </MTable>
       </ScrollArea>
-      <Group justify="space-between" mt="sm" gap="xs" wrap="wrap">
+      <Group className="sys-table-toolbar" justify="space-between" mt="sm" wrap="wrap">
         <Text fz="sm" c="dimmed">{filtered.length} سجل</Text>
         <Group gap="xs">
           <Button type="button" size="sm" variant="outline" disabled={safePage === 0} onClick={() => setPage((p) => Math.max(0, p - 1))}>السابق</Button>

@@ -1,4 +1,15 @@
-import { createTheme, type MantineThemeOverride } from "@mantine/core";
+import {
+  Button,
+  Input,
+  TextInput,
+  Select,
+  Textarea,
+  Checkbox,
+  Radio,
+  Switch,
+  createTheme,
+  type MantineThemeOverride,
+} from "@mantine/core";
 import { tokens } from "./generated/tokens";
 
 type TokenValue = string | number;
@@ -27,9 +38,31 @@ export const sysTheme: MantineThemeOverride = createTheme({
   primaryShade: 6, // tone 40 = brand #1667e8
   defaultRadius: "md",
   fontFamily: s("typeface-brand"),
+  fontSizes: {
+    xs: "0.75rem",
+    sm: "0.875rem",
+    md: "1rem",
+    lg: "1.125rem",
+    xl: "1.25rem",
+  },
+  spacing: {
+    xs: "0.5rem",
+    sm: "0.75rem",
+    md: "1rem",
+    lg: "1.5rem",
+    xl: "2rem",
+  },
   headings: {
     fontFamily: s("typeface-brand"),
     fontWeight: "700",
+    sizes: {
+      h1: { fontSize: "var(--sys-heading-h1)", lineHeight: "1.35" },
+      h2: { fontSize: "var(--sys-heading-h2)", lineHeight: "1.35" },
+      h3: { fontSize: "var(--sys-heading-h3)", lineHeight: "1.35" },
+      h4: { fontSize: "var(--sys-heading-h4)", lineHeight: "1.4" },
+      h5: { fontSize: "var(--sys-heading-h5)", lineHeight: "1.5" },
+      h6: { fontSize: "var(--sys-heading-h6)", lineHeight: "1.5" },
+    },
   },
   radius: {
     xs: s("radius-xs"),
@@ -46,6 +79,80 @@ export const sysTheme: MantineThemeOverride = createTheme({
     xl: s("shadow-level5"),
   },
   cursorType: "pointer",
+
+  components: {
+    Checkbox: Checkbox.extend({
+  defaultProps: {
+    size: "md",
+  },
+}),
+
+Radio: Radio.extend({
+  defaultProps: {
+    size: "md",
+  },
+}),
+
+Switch: Switch.extend({
+  defaultProps: {
+    size: "md",
+  },
+  styles: {
+    root: {
+      "--switch-width-md": "48px",
+      "--switch-height-md": "28px",
+      "--switch-thumb-size-md": "22px",
+    },
+  },
+}),
+    Input: Input.extend({
+  styles: {
+    wrapper: {
+      "--input-height-xs": "32px",
+      "--input-height-sm": "36px",
+      "--input-height-md": "44px",
+      "--input-height-lg": "52px",
+      "--input-height-xl": "60px",
+    },
+  },
+}),
+
+TextInput: TextInput.extend({
+  defaultProps: {
+    size: "md",
+  },
+}),
+
+Select: Select.extend({
+  defaultProps: {
+    size: "md",
+  },
+}),
+
+Textarea: Textarea.extend({
+  defaultProps: {
+    size: "md",
+  },
+}),
+    Button: Button.extend({
+      defaultProps: {
+        size: "md",
+      },
+      styles: {
+        root: {
+          "--button-height-xs": "28px",
+          "--button-height-sm": "36px",
+          "--button-height-md": "44px",
+          "--button-height-lg": "52px",
+
+          "--button-padding-x-xs": "10px",
+          "--button-padding-x-sm": "14px",
+          "--button-padding-x-md": "20px",
+          "--button-padding-x-lg": "26px",
+        },
+      },
+    }),
+  },
 });
 
 /** Brand hex arrays (for charts / direct use). */

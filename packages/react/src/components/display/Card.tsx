@@ -11,7 +11,12 @@ export interface CardProps {
   onClick?: () => void;
 }
 
-const PADDING = { none: 0, sm: "sm", md: "md", lg: "lg" } as const;
+const PADDING = {
+  none: 0,
+  sm: "var(--sys-card-padding-sm)",
+  md: "var(--sys-card-padding-md)",
+  lg: "var(--sys-card-padding-lg)",
+} as const;
 
 export const Card = ({
   children,
@@ -32,7 +37,7 @@ export const Card = ({
   return (
     <MCard
       withBorder
-      radius="lg"
+      radius={16}
       padding={PADDING[padding]}
       shadow={lift ? "md" : "xs"}
       className={className}
@@ -75,7 +80,7 @@ export const CardHeader = ({ title, subtitle, number, icon, action, className }:
         </ThemeIcon>
       )}
       {icon && (
-        <ThemeIcon variant="light" radius="md" size={40}>
+       <ThemeIcon variant="light" radius="md" size="var(--sys-card-icon-size)">
           {icon}
         </ThemeIcon>
       )}
@@ -129,8 +134,8 @@ export interface StatCardProps {
 }
 
 export const StatCard = ({ value, label, trend, icon, index = 0, className }: StatCardProps) => (
-  <MCard withBorder radius="lg" padding="md" shadow="xs" className={className}>
-    <Group gap="md" wrap="nowrap">
+  <MCard withBorder radius="lg" padding="16px" shadow="xs" className={className}>
+    <Group gap="12px" wrap="nowrap">
       {icon && (
         <ThemeIcon variant="light" radius="md" size={40}>
           {icon}

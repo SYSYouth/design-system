@@ -114,19 +114,19 @@ export function Table<T>({
   }
 
   return (
-    <ScrollArea className={className}>
+    <ScrollArea className={`sys-react-table-wrap ${className ?? ""}`}>
       <MTable
         aria-label={caption}
         highlightOnHover
         withTableBorder={variant === "stack"}
         withRowBorders={variant === "zebra" || variant === "stack"}
-        verticalSpacing={variant === "compact" ? "xs" : "sm"}
-        fz="sm"
+        className={`sys-react-table ${variant === "compact" ? "sys-react-table--compact" : ""}`}
+        fz="14px"
       >
         <MTable.Thead>
           <MTable.Tr>
             {onSelectionChange && (
-              <MTable.Th w={40}>
+              <MTable.Th w={48}>
                 <Checkbox
                   checked={allSelected}
                   onChange={(e) => toggleAll(e.currentTarget.checked)}
@@ -212,14 +212,14 @@ export interface SimpleTableProps {
 }
 
 export const SimpleTable = ({ headers, rows, variant = "default", className, caption }: SimpleTableProps) => (
-  <ScrollArea className={className}>
+  <ScrollArea className={`sys-react-table-wrap ${className ?? ""}`}>
     <MTable
       aria-label={caption}
       highlightOnHover
       withTableBorder={variant === "stack"}
       withRowBorders={variant === "zebra" || variant === "stack"}
-      verticalSpacing={variant === "compact" ? "xs" : "sm"}
-      fz="sm"
+      className={`sys-react-table ${variant === "compact" ? "sys-react-table--compact" : ""}`}
+      fz="14px"
     >
       <MTable.Thead>
         <MTable.Tr>

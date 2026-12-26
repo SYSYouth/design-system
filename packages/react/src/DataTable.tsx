@@ -132,7 +132,7 @@ export function DataTable<T>({
   return (
     <div className="sys-datatable">
       {(searchable || onSelectionChange) && (
-        <Group justify="space-between" mb="sm" wrap="wrap">
+        <Group className="sys-table-toolbar" justify="space-between" mb="sm" wrap="wrap">
           {searchable && (
             <TextInput
               value={query}
@@ -141,7 +141,7 @@ export function DataTable<T>({
                 setPage(1);
               }}
               placeholder={searchPlaceholder}
-              leftSection={<Icon name="search" size={16} />}
+              leftSection={<Icon name="search" size={20} />}
               aria-label={searchPlaceholder}
               style={{ maxWidth: 320, width: "100%" }}
             />
@@ -165,11 +165,11 @@ export function DataTable<T>({
         </Text>
       ) : (
         <ScrollArea>
-          <Table aria-label={caption} highlightOnHover verticalSpacing="sm" fz="sm">
+          <Table aria-label={caption} highlightOnHover className="sys-react-table" fz="14px">
             <Table.Thead>
               <Table.Tr>
                 {onSelectionChange && (
-                  <Table.Th w={40}>
+                  <Table.Th w={48}>
                     <Checkbox
                       checked={allSelected}
                       onChange={(e) => toggleAll(e.currentTarget.checked)}

@@ -458,8 +458,13 @@ export const Grid = ({
   className = "",
   style,
 }: GridProps) => {
-  const gapMap = { none: 0, sm: "sm", md: "md", lg: "lg", xl: "xl" } as const;
-  return (
+const gapMap = {
+  none: 0,
+  sm: "8px",
+  md: "var(--sys-grid-gap)",
+  lg: "24px",
+  xl: "32px",
+} as const;  return (
     <SimpleGrid
       cols={{ base: 1, sm: columns === "auto" ? 2 : columns }}
       spacing={gapMap[gap]}
