@@ -253,6 +253,7 @@ export interface FooterProps {
   logoDark?: string;
   mode?: "light" | "dark";
   phone?: string;
+  email?: string;
   social?: FooterSocial[];
   /** سطر حقوق صغير في آخر الفوتر، كل عنصر برابطه. */
   credits?: Array<{ label: string; href: string }>;
@@ -280,6 +281,7 @@ export const Footer = ({
   logoDark,
   mode = "light",
   phone = "01007091685",
+  email,
   social = DEFAULT_SOCIAL,
   credits = [],
   onNavigate,
@@ -312,15 +314,24 @@ export const Footer = ({
           <p className="sys-footer-desc sys-footer-max-w" style={{ marginTop: "var(--space-3)", fontSize: "var(--text-xs)", lineHeight: 1.9 }}>
             {description}
           </p>
-          {phone && (
-            <a
-              href={`tel:${phone}`}
-              className="sys-footer-channel"
-              style={{ marginTop: "var(--space-4)", width: "fit-content" }}
+          {(phone || email) && (
+            <div
+              className="sys-footer-support"
+              style={{ display: "grid", gap: "var(--space-2)", marginTop: "var(--space-4)", width: "fit-content", maxWidth: "100%" }}
             >
-              <span className="sys-footer-channel-icon"><Phone size={16} /></span>
-              <span dir="ltr">{phone}</span>
-            </a>
+              {phone && (
+                <a href={`tel:${phone}`} className="sys-footer-channel" style={{ minWidth: 0 }}>
+                  <span className="sys-footer-channel-icon"><Phone size={16} /></span>
+                  <span dir="ltr">{phone}</span>
+                </a>
+              )}
+              {email && (
+                <a href={`mailto:${email}`} className="sys-footer-channel" style={{ minWidth: 0 }}>
+                  <span className="sys-footer-channel-icon"><Mail size={16} /></span>
+                  <span dir="ltr" style={{ minWidth: 0, overflowWrap: "anywhere" }}>{email}</span>
+                </a>
+              )}
+            </div>
           )}
         </div>
 
@@ -349,7 +360,7 @@ export const Footer = ({
         <div className="sys-footer-col">
           <h4>قنوات التواصل</h4>
           <div style={{ marginTop: "var(--space-3)", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--space-2)" }}>
-            {social.map((s) => (
+            {social.filter((s) => !email || s.href !== `mailto:${email}`).map((s) => (
               <a
                 key={s.label}
                 className="sys-footer-channel"
