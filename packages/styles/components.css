@@ -76,7 +76,7 @@
 .sys-wrap {
   box-sizing: border-box;
   width: 100%;
-  max-width: min(1400px, 94vw);
+  max-width: var(--sys-layout-max);
   margin-inline: auto;
   padding-inline: var(--sys-container-padding);
   min-width: 0;
@@ -271,10 +271,10 @@ html[data-reveal='on'] .sys-reveal-group:not(.is-in) > * > tr {
   justify-content: center;
   box-sizing: border-box;
   gap: var(--space-2);
-  min-height: 44px;
-  padding: 8px 20px;
+  min-height: var(--sys-control-md);
+  padding: var(--space-2) var(--space-5);
   line-height: 1.4;
-  border-radius: var(--radius-full);
+  border-radius: var(--sys-control-radius);
   border: 1px solid transparent;
   font-size: var(--text-md); font-weight: var(--fw-bold); text-decoration: none;
   white-space: nowrap; cursor: pointer; user-select: none;
@@ -298,20 +298,20 @@ html[data-reveal='on'] .sys-reveal-group:not(.is-in) > * > tr {
 .sys-btn-outline-light { background: var(--sys-glass-1); border-color: var(--sys-glass-border); color: var(--sys-on-solid); }
 .sys-btn-outline-light:hover { background: var(--sys-glass-3); border-color: var(--sys-glass-border-strong); }
 .sys-btn-lg {
-  min-height: 52px;
-  padding: 12px 26px;
+  min-height: var(--sys-control-lg);
+  padding: var(--space-3) var(--space-6);
   font-size: 16px;
   gap: 10px;
 }
 .sys-btn-sm {
-  min-height: 36px;
-  padding: 6px 14px;
+  min-height: var(--sys-control-sm);
+  padding: var(--space-1) var(--space-4);
   font-size: 13px;
   gap: 6px;
 }
 .sys-btn-xs {
-  min-height: 28px;
-  padding: 4px 10px;
+  min-height: var(--sys-control-xs);
+  padding: var(--space-1) var(--space-3);
   font-size: 12px;
   gap: 4px;
 }
@@ -428,7 +428,7 @@ html[data-reveal='on'] .sys-reveal-group:not(.is-in) > * > tr {
    =========================================================== */
 .sys-grid {
   display: grid;
-  gap: var(--space-6);
+  gap: var(--sys-grid-gap);
 }
 
 /* Grid gap modifiers */
@@ -452,8 +452,8 @@ html[data-reveal='on'] .sys-reveal-group:not(.is-in) > * > tr {
   min-width: 0;
   background: var(--site-card);
   border: 1px solid var(--site-card-border);
-  border-radius: 16px;
-  padding: var(--space-6);
+  border-radius: var(--sys-card-radius);
+  padding: var(--sys-card-padding-md);
   box-shadow: var(--elev-1);
   container-type: inline-size;
   container-name: sys-card;
@@ -601,9 +601,9 @@ html[data-reveal='on'] .sys-reveal-group:not(.is-in) > * > tr {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  min-height: 44px;
-  padding: 8px var(--space-4);
-  border-radius: var(--radius-sm);
+  min-height: var(--sys-control-md);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--sys-control-radius);
   text-align: start;
   border: 1.5px solid var(--site-input-border);
   background: var(--site-input-bg);
@@ -2799,15 +2799,27 @@ input[type='number'].sys-input::-webkit-inner-spin-button { -webkit-appearance: 
 }
 /* Card, Grid & Layout sizing tokens */
 :root {
-  --sys-card-padding-sm: 12px;
-  --sys-card-padding-md: 24px;
-  --sys-card-padding-lg: 32px;
+  --sys-layout-max: 1440px;
+  --sys-layout-gutter: clamp(16px, 3vw, 40px);
+  --sys-card-padding-sm: var(--space-3);
+  --sys-card-padding-md: var(--space-5);
+  --sys-card-padding-lg: var(--space-8);
+  --sys-card-radius: var(--radius-lg);
+  --sys-control-radius: var(--radius-sm);
+  --sys-control-xs: 36px;
+  --sys-control-sm: 40px;
+  --sys-control-md: 44px;
+  --sys-control-lg: 52px;
+  --sys-control-xl: 60px;
+  --sys-field-gap: var(--space-4);
+  --sys-action-gap: var(--space-2);
+  --sys-toolbar-gap: var(--space-3);
   --sys-card-icon-size: 48px;
 
-  --sys-grid-gap: 24px;
-  --sys-container-padding: 24px;
-  --sys-section-padding: 64px;
-  --sys-page-gap: 32px;
+  --sys-grid-gap: var(--space-6);
+  --sys-container-padding: var(--sys-layout-gutter);
+  --sys-section-padding: clamp(32px, 4.5vw, 64px);
+  --sys-page-gap: var(--space-6);
 }
 
 @media (max-width: 768px) {
@@ -2818,9 +2830,12 @@ input[type='number'].sys-input::-webkit-inner-spin-button { -webkit-appearance: 
     --sys-card-icon-size: 44px;
 
     --sys-grid-gap: 16px;
-    --sys-container-padding: 16px;
-    --sys-section-padding: 32px;
-    --sys-page-gap: 24px;
+    --sys-container-padding: var(--space-4);
+    --sys-section-padding: var(--space-8);
+    --sys-page-gap: var(--space-5);
+    --sys-control-xs: 44px;
+    --sys-control-sm: 44px;
+    --sys-field-gap: var(--space-3);
   }
 }
 
@@ -2831,8 +2846,8 @@ input[type='number'].sys-input::-webkit-inner-spin-button { -webkit-appearance: 
   --sys-table-px: 16px;
   --sys-table-py: 12px;
   --sys-table-compact-py: 6px;
-  --sys-filter-height: 36px;
-  --sys-pagination-size: 36px;
+  --sys-filter-height: var(--sys-control-md);
+  --sys-pagination-size: var(--sys-control-sm);
   --sys-table-toolbar-gap: 12px;
 }
 
@@ -3174,4 +3189,41 @@ input[type='number'].sys-input::-webkit-inner-spin-button { -webkit-appearance: 
 .sys-text-caption {
   font-size: var(--sys-font-caption);
   line-height: 1.5;
+}
+
+/* Geometry contract: shared React and native controls. Variants change colour,
+   not control geometry. Keep touch targets at 44px on small screens. */
+.sys-btn { max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: center; }
+.sys-btn-icon { flex: none; width: var(--sys-control-md); height: var(--sys-control-md); min-width: var(--sys-control-md); padding: 0; }
+.sys-btn-group, .sys-card-footer { gap: var(--sys-action-gap); }
+.sys-card-padding-sm { padding: var(--sys-card-padding-sm); }
+.sys-card-padding-lg { padding: var(--sys-card-padding-lg); }
+.mantine-Card-root { min-width: 0; max-width: 100%; }
+.mantine-Button-root {
+  --button-height: var(--sys-control-md);
+  display: inline-flex; align-items: center; justify-content: center;
+  height: auto;
+  min-height: var(--button-height);
+  max-width: 100%;
+  padding-block: var(--space-1);
+  border-radius: var(--sys-control-radius);
+  line-height: 1.4;
+}
+.mantine-Button-root[data-size="xs"] { --button-height: var(--sys-control-xs); }
+.mantine-Button-root[data-size="sm"] { --button-height: var(--sys-control-sm); }
+.mantine-Button-root[data-size="lg"] { --button-height: var(--sys-control-lg); }
+.mantine-Button-root[data-size="xl"] { --button-height: var(--sys-control-xl); }
+.mantine-Button-inner { min-width: 0; min-height: 0; width: 100%; white-space: normal; }
+.mantine-Button-label { white-space: normal; overflow-wrap: anywhere; line-height: 1.4; text-align: center; }
+.mantine-Input-input { min-width: 0; border-radius: var(--sys-control-radius); }
+.mantine-InputWrapper-label { line-height: 1.5; margin-bottom: var(--space-1); }
+.mantine-InputWrapper-description, .mantine-InputWrapper-error { margin-top: var(--space-1); overflow-wrap: anywhere; }
+.mantine-Tabs-tab { min-height: var(--sys-control-md); }
+.sys-form-row, .sys-form-grid, .sys-form { gap: var(--sys-field-gap); }
+.sys-form-row > *, .sys-form-grid > * { min-width: 0; }
+.sys-grid:not([class*="sys-gap-"]) { gap: var(--sys-grid-gap); }
+@media (max-width: 768px) {
+  .mantine-Button-root { min-height: max(44px, var(--button-height)); }
+  .mantine-Button-label { line-height: 1.45; }
+  .mantine-Input-input { font-size: 16px; min-height: var(--sys-control-md); }
 }

@@ -108,11 +108,11 @@ Switch: Switch.extend({
     Input: Input.extend({
   styles: {
     wrapper: {
-      "--input-height-xs": "32px",
-      "--input-height-sm": "36px",
-      "--input-height-md": "44px",
-      "--input-height-lg": "52px",
-      "--input-height-xl": "60px",
+      "--input-height-xs": "var(--sys-control-xs)",
+      "--input-height-sm": "var(--sys-control-sm)",
+      "--input-height-md": "var(--sys-control-md)",
+      "--input-height-lg": "var(--sys-control-lg)",
+      "--input-height-xl": "var(--sys-control-xl)",
     },
   },
 }),
@@ -140,15 +140,15 @@ Textarea: Textarea.extend({
       },
       styles: {
         root: {
-          "--button-height-xs": "28px",
-          "--button-height-sm": "36px",
-          "--button-height-md": "44px",
-          "--button-height-lg": "52px",
+          "--button-height-xs": "var(--sys-control-xs)",
+          "--button-height-sm": "var(--sys-control-sm)",
+          "--button-height-md": "var(--sys-control-md)",
+          "--button-height-lg": "var(--sys-control-lg)",
 
-          "--button-padding-x-xs": "10px",
-          "--button-padding-x-sm": "14px",
-          "--button-padding-x-md": "20px",
-          "--button-padding-x-lg": "26px",
+          "--button-padding-x-xs": "var(--space-3)",
+          "--button-padding-x-sm": "var(--space-4)",
+          "--button-padding-x-md": "var(--space-5)",
+          "--button-padding-x-lg": "var(--space-6)",
         },
       },
     }),

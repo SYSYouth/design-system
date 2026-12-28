@@ -37,7 +37,7 @@ export const Card = ({
   return (
     <MCard
       withBorder
-      radius={16}
+      radius="lg"
       padding={PADDING[padding]}
       shadow={lift ? "md" : "xs"}
       className={className}
@@ -72,7 +72,7 @@ export interface CardHeaderProps {
 }
 
 export const CardHeader = ({ title, subtitle, number, icon, action, className }: CardHeaderProps) => (
-  <Group justify="space-between" wrap="nowrap" className={className} mb="sm">
+  <Group justify="space-between" wrap="wrap" gap="sm" className={className} mb="sm">
     <Group gap="sm" wrap="nowrap" style={{ minWidth: 0 }}>
       {number !== undefined && (
         <ThemeIcon variant="light" radius="xl">

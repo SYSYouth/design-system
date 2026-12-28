@@ -190,7 +190,7 @@ export interface FormRowProps {
 export const FormRow = ({ children, className = "", columns = 2 }: FormRowProps) => (
   <div
     className={`sys-form-row sys-form-row-${columns} ${className}`}
-    style={{ display: "grid", gap: "var(--space-4)", gridTemplateColumns: "repeat(auto-fit, minmax(min(220px, 100%), 1fr))" }}
+    style={{ display: "grid", gap: "var(--sys-field-gap)", gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, max(220px, calc((100% - ${columns - 1} * var(--sys-field-gap)) / ${columns}))), 1fr))` }}
   >
     {children}
   </div>
