@@ -240,3 +240,47 @@ html[data-pending-mode='light'] { background: #ffffff; color-scheme: light light
 .theme-root *::-webkit-scrollbar-thumb { background: var(--ink-300); border-radius: var(--radius-full); }
 .theme-root *::-webkit-scrollbar-thumb:hover { background: var(--ink-400); }
 [data-mode='dark'] .theme-root *::-webkit-scrollbar-thumb { background: var(--ink-700); }
+
+/* V7 experience tokens: shared canvas, surfaces and data visualization.
+   Kept in the theme layer, not the generated M3 tokens. */
+:root {
+  --sys-experience-canvas: #f3f6fa;
+  --sys-experience-line: #dce4ee;
+  --sys-experience-soft: #edf3fa;
+  --sys-experience-shadow: 0 2px 8px rgba(16, 39, 71, .055);
+  --sys-experience-radius: 16px;
+  --sys-experience-active: #e4effc;
+  --sys-experience-active-ink: #16477f;
+  --sys-experience-accent: #2164ab;
+  --sys-experience-hero: #0b2445;
+  --sys-experience-hero-light: #9ed5ff;
+  --sys-experience-ring: #a9c8ed;
+  --sys-experience-ink: #193a61;
+  --sys-experience-highlight: #edf5ff;
+  --sys-experience-green: #17734e;
+  --sys-experience-green-bg: #e7f6ed;
+  --sys-experience-amber: #92540d;
+  --sys-experience-amber-bg: #fff1dc;
+  --sys-experience-danger-bg: #fff0f0;
+  --sys-experience-danger: #b91c1c;
+}
+[data-mode='dark'] {
+  --sys-experience-canvas: #0d1626;
+  --sys-experience-line: #2d3d55;
+  --sys-experience-soft: #1b2a40;
+  --sys-experience-shadow: none;
+  --sys-experience-active: #243e60;
+  --sys-experience-active-ink: #c0dcff;
+  --sys-experience-accent: #8cbeff;
+  --sys-experience-hero: #0b1c35;
+  --sys-experience-hero-light: #a3d7ff;
+  --sys-experience-ring: #42648e;
+  --sys-experience-ink: #c3dcfb;
+  --sys-experience-highlight: #1c344f;
+  --sys-experience-green: #9ce2bd;
+  --sys-experience-green-bg: #183b2f;
+  --sys-experience-amber: #ffd48b;
+  --sys-experience-amber-bg: #4a3520;
+  --sys-experience-danger-bg: #46262d;
+  --sys-experience-danger: #fca5a5;
+}

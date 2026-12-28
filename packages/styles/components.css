@@ -3227,3 +3227,126 @@ input[type='number'].sys-input::-webkit-inner-spin-button { -webkit-appearance: 
   .mantine-Button-label { line-height: 1.45; }
   .mantine-Input-input { font-size: 16px; min-height: var(--sys-control-md); }
 }
+
+/* V7 visual contract — React and native components share a single geometry
+   and semantic theme. Preserve disabled, loading and destructive variants. */
+:root {
+  --sys-card-radius: var(--sys-experience-radius);
+  --sys-control-radius: var(--radius-sm);
+  --sys-overlay-radius: var(--sys-experience-radius);
+  --sys-table-row-height: 48px;
+}
+.sys-btn-primary,
+.mantine-Button-root:where([data-sys-variant='primary']:not([data-danger='true']):not(:disabled):not([data-disabled]):not([data-loading])) {
+  background: var(--site-accent-strong);
+  color: var(--site-on-accent);
+  border-color: transparent;
+  box-shadow: none;
+}
+.sys-btn-primary:hover:not(:disabled),
+.mantine-Button-root:where([data-sys-variant='primary']:not([data-danger='true']):not(:disabled):not([data-disabled]):not([data-loading])):hover {
+  background: var(--site-accent);
+  color: var(--site-on-accent);
+}
+.mantine-Button-root:where([data-sys-variant='outline']:not([data-danger='true']):not(:disabled):not([data-disabled]):not([data-loading])) {
+  background: transparent;
+  color: var(--site-fg);
+  border-color: var(--site-btn-border);
+}
+.mantine-Button-root:where([data-sys-variant='outline']:not([data-danger='true']):not(:disabled):not([data-disabled]):not([data-loading])):hover,
+.mantine-Button-root:where([data-sys-variant='ghost']:not([data-danger='true']):not(:disabled):not([data-disabled]):not([data-loading])):hover {
+  background: var(--sys-experience-highlight);
+  color: var(--sys-experience-ink);
+}
+.mantine-Button-root:where([data-sys-variant='ghost']:not([data-danger='true']):not(:disabled):not([data-disabled]):not([data-loading])) {
+  color: var(--site-fg);
+  background: transparent;
+}
+.sys-btn:focus-visible, .mantine-Button-root:focus-visible,
+.mantine-Menu-item:focus-visible, .mantine-Tabs-tab:focus-visible {
+  outline: 2px solid var(--sys-experience-accent);
+  outline-offset: 2px;
+}
+.sys-btn-icon, .mantine-Button-root:where([data-sys-variant='icon']) {
+  min-width: var(--sys-control-md);
+  min-height: var(--sys-control-md);
+}
+.sys-btn:disabled, .mantine-Button-root:disabled,
+.mantine-Button-root[data-disabled] {
+  transform: none;
+  box-shadow: none;
+}
+.sys-card, .mantine-Card-root[data-sys-card]:not([data-sys-card='dark']) {
+  border-radius: var(--sys-card-radius);
+  border-color: var(--sys-experience-line);
+}
+.mantine-Card-root[data-sys-card]:not([data-sys-lift='true']):not([data-sys-card='dark']) {
+  box-shadow: var(--sys-experience-shadow);
+}
+.sys-card-alt, .mantine-Card-root[data-sys-card='alt'], .mantine-Card-root[data-sys-card='track'] {
+  border-color: var(--sys-experience-line);
+}
+.sys-hero { background-color: var(--sys-experience-hero); }
+.sys-hero .sys-eyebrow { color: var(--sys-experience-hero-light); }
+.sys-input, .sys-select, .sys-textarea, .mantine-Input-input {
+  border-radius: var(--sys-control-radius);
+}
+.sys-input:focus-visible, .sys-select:focus-visible, .sys-textarea:focus-visible,
+.mantine-Input-input:focus:not([data-error='true']):not([aria-invalid='true']) {
+  border-color: var(--sys-experience-accent);
+  box-shadow: 0 0 0 2px var(--sys-experience-ring);
+}
+.mantine-InputWrapper-label { font-weight: var(--fw-bold); }
+.sys-table-wrap { border-color: var(--sys-experience-line); }
+.sys-table th, .mantine-Table-th { background: var(--sys-experience-soft); color: var(--site-fg); }
+.sys-table td, .mantine-Table-td { border-color: var(--sys-experience-line); }
+.sys-table tbody tr:hover, .mantine-Table-tr[data-hover]:hover { background: var(--sys-experience-canvas); }
+.mantine-Modal-content, .mantine-Drawer-content, .mantine-Menu-dropdown,
+.sys-menu-popover, .sys-combobox-popover {
+  background: var(--site-card);
+  color: var(--site-fg);
+  border-color: var(--sys-experience-line);
+}
+.mantine-Modal-header, .mantine-Drawer-header {
+  border-bottom: 1px solid var(--sys-experience-line);
+  background: var(--site-card);
+}
+.mantine-Menu-item:hover, .sys-menu-item:hover { background: var(--sys-experience-highlight); color: var(--sys-experience-ink); }
+.mantine-Tabs-tab[data-active], .sys-tab.is-active {
+  color: var(--sys-experience-active-ink);
+  background: var(--sys-experience-active);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+.sys-experience-status-ok { background: var(--sys-experience-green-bg); color: var(--sys-experience-green); }
+.sys-experience-status-warn { background: var(--sys-experience-amber-bg); color: var(--sys-experience-amber); }
+.sys-experience-status-danger { background: var(--sys-experience-danger-bg); color: var(--sys-experience-danger); }
+/* Fixed mobile navigation must not be constrained by header containment on WebKit. */
+@media (max-width: 1100px) {
+  .sys-header { container-type: normal; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sys-btn, .sys-nav-btn, .mantine-Button-root, .mantine-Card-root, .sys-lift { transition: none; }
+  .sys-btn:hover, .sys-nav-btn:hover, .sys-lift:hover { transform: none; }
+}
+/* Complete the documented typography/icon scale and toolbar contract. */
+.sys-h5, .sys-h6 { line-height: var(--sys-line-heading); font-weight: var(--fw-bold); overflow-wrap: anywhere; }
+.sys-h5 { font-size: var(--sys-heading-h5); }
+.sys-h6 { font-size: var(--sys-heading-h6); }
+.sys-icon-xl { inline-size: var(--sys-icon-xl); block-size: var(--sys-icon-xl); flex: none; }
+.sys-icon-2xl { inline-size: var(--sys-icon-2xl); block-size: var(--sys-icon-2xl); flex: none; }
+.sys-editable-toolbar { gap: var(--sys-toolbar-gap); flex-wrap: wrap; }
+.sys-card-header-icon { inline-size: var(--sys-card-icon-size); block-size: var(--sys-card-icon-size); flex: none; }
+/* Shared navigation and footer use the same quiet active surface. */
+.sys-header .sys-nav .mantine-Button-root[aria-current='page']:not([data-danger='true']),
+.sys-mobile-link.is-active {
+  background: var(--sys-experience-active);
+  color: var(--sys-experience-active-ink);
+  border-color: var(--sys-experience-ring);
+  box-shadow: none;
+}
+.sys-mobile-link { min-height: var(--sys-control-md); border-radius: var(--sys-control-radius); }
+.sys-mobile-nav-head, .sys-mobile-nav-foot { border-color: var(--sys-experience-line); }
+.sys-footer { border-top-color: var(--sys-experience-line); }
+.sys-footer-link { border-radius: var(--sys-control-radius); }
+.sys-footer-link:hover { color: var(--sys-experience-ink); }
+.sys-footer-bottom { border-color: var(--sys-experience-line); }

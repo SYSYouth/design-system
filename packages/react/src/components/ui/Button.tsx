@@ -67,6 +67,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         rightSection={rightIcon}
         className={className}
         data-danger={danger ? "true" : undefined}
+        data-sys-variant={variant}
         {...props}
       >
         {children}

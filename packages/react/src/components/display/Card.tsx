@@ -41,6 +41,8 @@ export const Card = ({
       padding={PADDING[padding]}
       shadow={lift ? "md" : "xs"}
       className={className}
+      data-sys-card={variant}
+      data-sys-lift={lift ? "true" : undefined}
       style={{ backgroundColor: bg, color: fg, cursor: onClick ? "pointer" : undefined, ...style }}
       onClick={onClick}
       role={onClick ? "button" : undefined}
@@ -49,7 +51,7 @@ export const Card = ({
       onKeyDown={
         onClick
           ? (e) => {
-              if (e.key === "Enter" || e.key === " ") {
+              if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
                 e.preventDefault();
                 onClick();
               }
@@ -80,7 +82,7 @@ export const CardHeader = ({ title, subtitle, number, icon, action, className }:
         </ThemeIcon>
       )}
       {icon && (
-       <ThemeIcon variant="light" radius="md" size="var(--sys-card-icon-size)">
+       <ThemeIcon className="sys-card-header-icon" variant="light" radius="md" size="var(--sys-card-icon-size)">
           {icon}
         </ThemeIcon>
       )}
