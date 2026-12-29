@@ -1,3 +1,4 @@
+import { translateDS } from "../../localization";
 import React, { useState, useMemo } from "react";
 import parse from "html-react-parser";
 import { RichEditor, extractMentions, type MentionUser } from "../forms/RichEditor";
@@ -56,15 +57,15 @@ export function ArticleView({ article, subtitle, mentioned, permission = "viewer
                 </div>
               )}
               {article.status !== "published" && (
-                <div className="sys-article-status"><span className={`sys-status-pill is-${article.status}`}>{article.status === "draft" ? "مسودة" : "مؤرشف"}</span></div>
+                <div className="sys-article-status"><span className={`sys-status-pill is-${article.status}`}>{article.status === "draft" ? translateDS("مسودة") : translateDS("مؤرشف")}</span></div>
               )}
             </div>
           </div>
           {canEdit && (
             <div className="sys-article-actions">
-              <Button type="button" size="sm" variant="outline" onClick={onEdit}>تعديل</Button>
+              <Button type="button" size="sm" variant="outline" onClick={onEdit}>{translateDS("تعديل")}</Button>
               {canManage && article.status !== "published" && <Button type="button" size="sm" variant="primary" onClick={onPublish}>نشر</Button>}
-              {canManage && <Button type="button" size="sm" variant="outline" danger onClick={onDelete}>حذف</Button>}
+              {canManage && <Button type="button" size="sm" variant="outline" danger onClick={onDelete}>{translateDS("حذف")}</Button>}
             </div>
           )}
         </div>
@@ -154,11 +155,11 @@ export function ArticleEditor({ initial, users, mentionUsers, onCreateGhostMenti
       <div className="sys-article-editor-footer">
         {mentioned.length > 0 && <span className="sys-muted">المذكورون: {mentioned.length}</span>}
         <div className="sys-row-actions sys-footer-actions">
-          {onCancel && <Button type="button" size="sm" variant="outline" onClick={onCancel}>إلغاء</Button>}
+          {onCancel && <Button type="button" size="sm" variant="outline" onClick={onCancel}>{translateDS("إلغاء")}</Button>}
           <Button type="button" size="sm" variant="primary" disabled={saving || !title.trim()} onClick={async () => {
             setSaving(true);
             try { await onSave({ title, json, html, collaboratorIds: collabIds, mentioned }); } finally { setSaving(false); }
-          }}>{saving ? "…" : "حفظ"}</Button>
+          }}>{saving ? "…" : translateDS("حفظ")}</Button>
         </div>
       </div>
     </div>

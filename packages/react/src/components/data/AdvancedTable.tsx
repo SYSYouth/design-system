@@ -1,3 +1,4 @@
+import { translateDS } from "../../localization";
 import React, { useState, useMemo } from "react";
 import { Table as MTable, ScrollArea, Group, Text, Stack } from "@mantine/core";
 import { Button } from "../ui/Button";
@@ -135,11 +136,11 @@ export function AdvancedTable({ columns, rows, pageSize = 10, selectable, onBulk
         </MTable>
       </ScrollArea>
       <Group className="sys-table-toolbar" justify="space-between" mt="sm" wrap="wrap">
-        <Text fz="sm" c="dimmed">{filtered.length} سجل</Text>
+        <Text fz="sm" c="dimmed">{filtered.length} {translateDS("سجل")}</Text>
         <Group gap="xs">
-          <Button type="button" size="sm" variant="outline" disabled={safePage === 0} onClick={() => setPage((p) => Math.max(0, p - 1))}>السابق</Button>
+          <Button type="button" size="sm" variant="outline" disabled={safePage === 0} onClick={() => setPage((p) => Math.max(0, p - 1))}>{translateDS("السابق")}</Button>
           <Text fz="sm" c="dimmed" style={{ minWidth: 60, textAlign: "center" }}>{safePage + 1} / {totalPages}</Text>
-          <Button type="button" size="sm" variant="outline" disabled={safePage >= totalPages - 1} onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}>التالي</Button>
+          <Button type="button" size="sm" variant="outline" disabled={safePage >= totalPages - 1} onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}>{translateDS("التالي")}</Button>
         </Group>
       </Group>
     </div>

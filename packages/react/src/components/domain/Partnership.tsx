@@ -1,3 +1,4 @@
+import { translateDS } from "../../localization";
 import React, { useState } from "react";
 import { Card, CardHeader, CardContent } from "../display/Card";
 import { Button } from "../ui/Button";
@@ -16,7 +17,7 @@ export function PartnershipCard({ name, description, logoUrl, website, onOpen }:
           </div>
         </div>
         {description && <p className="sys-muted">{description}</p>}
-        {onOpen && <Button type="button" variant="outline" size="sm" onClick={onOpen}>التفاصيل</Button>}
+        {onOpen && <Button type="button" variant="outline" size="sm" onClick={onOpen}>{translateDS("التفاصيل")}</Button>}
       </CardContent>
     </Card>
   );

@@ -1,3 +1,4 @@
+import { translateDS } from "../../localization";
 import React, { Component, ErrorInfo, ReactNode } from "react";
 
 export interface ErrorBoundaryProps {
@@ -55,11 +56,9 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             textAlign: "center",
           }}
         >
-          <h3 style={{ margin: "0 0 var(--space-2)", fontSize: "var(--text-lg)", fontWeight: "var(--fw-bold)" }}>
-            حدث خطأ
-          </h3>
+          <h3 style={{ margin: "0 0 var(--space-2)", fontSize: "var(--text-lg)", fontWeight: "var(--fw-bold)" }}>{translateDS("حدث خطأ")}</h3>
           <p style={{ margin: "0 0 var(--space-2)", fontSize: "var(--text-sm)" }}>
-            {this.state.error?.message || "حدث خطأ غير متوقع"}
+            {this.state.error?.message || translateDS("حدث خطأ غير متوقع")}
           </p>
           <button
             type="button"
@@ -73,9 +72,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
               cursor: "pointer",
               fontSize: "var(--text-sm)",
             }}
-          >
-            إعادة المحاولة
-          </button>
+          >{translateDS("إعادة المحاولة")}</button>
         </div>
       );
     }

@@ -156,3 +156,5 @@ export { toast, notifications } from "./notifications";
 export type { ToastOptions } from "./notifications";
 // الرسوم البيانية (@mantine/charts + recharts) ثقيلة ولا تُستخدم في كل الصفحات.
 // تُستورد من المسارات الداخلية عند الحاجة بدل تحميلها مع الحزمة الأساسية.
+
+export { configureUILocalization } from "./localization";

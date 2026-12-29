@@ -1,3 +1,4 @@
+import { translateDS } from "../../localization";
 import React, { useId } from "react";
 import {
   Divider as MDivider,
@@ -68,7 +69,7 @@ export const Search = React.forwardRef<HTMLInputElement, SearchProps>(
         leftSection={<Icon name="search" size={20} />}
         rightSection={
           value ? (
-            <ActionIcon size={32} variant="subtle" onClick={onClear} aria-label="مسح البحث">
+            <ActionIcon size={32} variant="subtle" onClick={onClear} aria-label={translateDS("مسح البحث")}>
               <Icon name="x" size={16} />
             </ActionIcon>
           ) : undefined

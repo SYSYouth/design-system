@@ -1,3 +1,4 @@
+import { translateDS } from "../../localization";
 import React from "react";
 import { Stepper } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
@@ -10,7 +11,7 @@ export function Steps({ steps, current, onChange, allowNextStepsSelect = false, 
 
   if (isMobile) {
     return (
-      <ol className={`sys-steps-mobile ${className ?? ""}`} aria-label="خطوات النموذج">
+      <ol className={`sys-steps-mobile ${className ?? ""}`} aria-label={translateDS("خطوات النموذج")}>
         {steps.map((step, index) => {
           const isActive = index === current;
           const isDone = index < current;

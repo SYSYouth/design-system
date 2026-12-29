@@ -1,3 +1,4 @@
+import { translateDS } from "../../localization";
 import React, { useMemo, useState } from "react";
 import { Icon } from "../../icons";
 
@@ -87,9 +88,7 @@ export function MediaLibrary({
                   aria-label={`حذف ${item.name}`}
                   onClick={() => onDelete(item)}
                 >
-                  <Icon name="trash" size={14} />
-                  حذف
-                </button>
+                  <Icon name="trash" size={14} />{translateDS("حذف")}</button>
               )}
             </div>
           ))}

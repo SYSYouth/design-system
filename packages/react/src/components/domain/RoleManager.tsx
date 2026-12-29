@@ -1,3 +1,4 @@
+import { translateDS } from "../../localization";
 import React, { useState } from "react";
 import { Table as MTable, ScrollArea, Text } from "@mantine/core";
 import { Checkbox } from "../forms/Selection";
@@ -17,7 +18,7 @@ export function RoleManager({ roles, allPermissions, onChange, className }: Role
         <MTable highlightOnHover withTableBorder withRowBorders verticalSpacing="sm" fz="sm" style={{ width: "100%", tableLayout: "fixed" }}>
           <MTable.Thead>
             <MTable.Tr>
-              <MTable.Th className="sys-table-col-role">الدور</MTable.Th>
+              <MTable.Th className="sys-table-col-role">{translateDS("الدور")}</MTable.Th>
               {allPermissions.map((p) => (
                 <MTable.Th key={p} className="sys-table-col-perm" style={{ textAlign: "center" }}>{p}</MTable.Th>
               ))}
@@ -37,7 +38,7 @@ export function RoleManager({ roles, allPermissions, onChange, className }: Role
             {local.length === 0 && (
               <MTable.Tr>
                 <MTable.Td colSpan={allPermissions.length + 1}>
-                  <Text c="dimmed" ta="center" py="md">لا توجد بيانات</Text>
+                  <Text c="dimmed" ta="center" py="md">{translateDS("لا توجد بيانات")}</Text>
                 </MTable.Td>
               </MTable.Tr>
             )}

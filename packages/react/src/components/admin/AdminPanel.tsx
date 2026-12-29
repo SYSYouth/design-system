@@ -1,3 +1,4 @@
+import { translateDS } from "../../localization";
 import React, { useState } from "react";
 import { EditableTable, type EditableColumn, type EditableRow } from "../data/EditableTable";
 import { Button } from "../ui/Button";
@@ -81,7 +82,7 @@ export function AdminPanel({ permission = "viewer", users = [], initialTasks = [
       </div>
       <div className="sys-admin-body">
         {tab === "tasks" && (
-          <div role="tabpanel" id="sys-admin-panel-tasks" aria-label="المهام">
+          <div role="tabpanel" id="sys-admin-panel-tasks" aria-label={translateDS("المهام")}>
             <EditableTable
               columns={taskCols}
               rows={tasks}
@@ -94,7 +95,7 @@ export function AdminPanel({ permission = "viewer", users = [], initialTasks = [
           </div>
         )}
         {tab === "bonuses" && (
-          <div role="tabpanel" id="sys-admin-panel-bonuses" aria-label="البونص">
+          <div role="tabpanel" id="sys-admin-panel-bonuses" aria-label={translateDS("البونص")}>
             <EditableTable
               columns={bonusCols}
               rows={bonuses}
@@ -107,7 +108,7 @@ export function AdminPanel({ permission = "viewer", users = [], initialTasks = [
           </div>
         )}
         {tab === "warnings" && (
-          <div role="tabpanel" id="sys-admin-panel-warnings" aria-label="التحذيرات">
+          <div role="tabpanel" id="sys-admin-panel-warnings" aria-label={translateDS("التحذيرات")}>
             <EditableTable
               columns={WARN_COLS}
               rows={warnings}
@@ -120,7 +121,7 @@ export function AdminPanel({ permission = "viewer", users = [], initialTasks = [
           </div>
         )}
         {tab === "users" && (
-          <div role="tabpanel" id="sys-admin-panel-users" aria-label="المستخدمون">
+          <div role="tabpanel" id="sys-admin-panel-users" aria-label={translateDS("المستخدمون")}>
             <div className="sys-admin-users">
               {users.length === 0 && <div className="sys-muted">لا مستخدمون</div>}
               {users.map((u) => (

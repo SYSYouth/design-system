@@ -1,3 +1,4 @@
+import { getUIDirection, translateDSNode } from "../../localization";
 import React, { useId } from "react";
 import { TextInput, Textarea as MTextarea, Select as MSelect } from "@mantine/core";
 import { Mail, Phone, Link2 } from "lucide-react";
@@ -45,7 +46,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const autoId = useId();
     const inputId = id || autoId;
     // اتجاه الحقل الداخلي (النص داخل الـ input)
-    const resolvedInputDir = inputDir ?? dir ?? FIELD_PRESETS[type]?.dir ?? (LTR_TYPES.has(type) ? "ltr" : "rtl");
+    const resolvedInputDir = inputDir ?? dir ?? FIELD_PRESETS[type]?.dir ?? (LTR_TYPES.has(type) ? "ltr" : getUIDirection());
     // اتجاه الغلاف والعلامة (العنوان)
     const resolvedLabelDir = labelDir ?? resolvedInputDir;
     const resolvedPlaceholder = placeholder ?? FIELD_PRESETS[type]?.placeholder;
@@ -61,7 +62,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
               : null
         : null;
     const leadingIcon = startIcon ?? leftIcon ?? defaultIcon;
-    const renderedLabel = labelDir ? <span dir={labelDir}>{label}</span> : label;
+    const renderedLabel = labelDir ? <span dir={labelDir}>{translateDSNode(label)}</span> : translateDSNode(label);
 
     return (
       <div dir={resolvedInputDir} style={{ minWidth: 0 }}>
@@ -72,11 +73,11 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           label={renderedLabel}
           required={required}
           withAsterisk={required}
-          placeholder={resolvedPlaceholder}
+          placeholder={translateDSNode(resolvedPlaceholder)}
           dir={resolvedInputDir}
           inputMode={inputMode}
-          error={error}
-          description={!error ? success || hint : undefined}
+          error={translateDSNode(error)}
+          description={!error ? translateDSNode(success || hint) : undefined}
           leftSection={leadingIcon}
           rightSection={rightIcon}
           className={className}
@@ -108,22 +109,23 @@ export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextArea
 }
 
 export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
-  ({ label, labelDir, hint, error, success, className, id, required, dir, ...props }, ref) => {
+  ({ label, labelDir, hint, error, success, className, id, required, dir, placeholder, ...props }, ref) => {
     const autoId = useId();
     const inputId = id || autoId;
-    const resolvedDir = dir ?? "rtl";
+    const resolvedDir = dir ?? getUIDirection();
     const resolvedLabelDir = labelDir ?? resolvedDir;
     return (
       <div dir={resolvedLabelDir} style={{ minWidth: 0 }}>
         <MTextarea
           ref={ref}
           id={inputId}
-          label={label}
+          label={translateDSNode(label)}
+          placeholder={translateDSNode(placeholder)}
           required={required}
           withAsterisk={required}
           dir={resolvedDir}
-          error={error}
-          description={!error ? success || hint : undefined}
+          error={translateDSNode(error)}
+          description={!error ? translateDSNode(success || hint) : undefined}
           className={className}
           {...props}
         />
@@ -154,23 +156,23 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
   ) => {
     const autoId = useId();
     const inputId = id || autoId;
-    const resolvedDir = dir ?? "rtl";
+    const resolvedDir = dir ?? getUIDirection();
     const resolvedLabelDir = labelDir ?? resolvedDir;
     return (
       <div dir={resolvedLabelDir} style={{ minWidth: 0 }}>
         <MSelect
           ref={ref as unknown as React.Ref<HTMLInputElement>}
           id={inputId}
-          label={label}
+          label={translateDSNode(label)}
           required={required}
           withAsterisk={required}
-          placeholder={placeholder}
+          placeholder={translateDSNode(placeholder)}
           dir={resolvedDir}
-          data={options}
+          data={options.map(option => ({...option, label: translateDSNode(option.label)}))}
           value={value}
           onChange={(v) => onChange?.(v ?? "")}
-          error={error}
-          description={!error ? success || hint : undefined}
+          error={translateDSNode(error)}
+          description={!error ? translateDSNode(success || hint) : undefined}
           disabled={disabled}
           className={className}
           {...(props as any)}

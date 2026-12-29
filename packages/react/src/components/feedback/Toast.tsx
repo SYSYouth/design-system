@@ -1,3 +1,4 @@
+import { translateDS } from "../../localization";
 import React, { useEffect } from "react";
 import {
   Alert,
@@ -58,7 +59,7 @@ export const Toast = ({ message, type = "ok", onClose, duration = 3000, action }
     <Alert
       variant="light"
       withCloseButton
-      closeButtonLabel="إغلاق"
+      closeButtonLabel={translateDS("إغلاق")}
       onClose={onClose}
       role="alert"
       style={alertVars(kind)}
@@ -129,7 +130,7 @@ export const Notice = ({
       className={className}
       style={{ ...alertVars(kind), ...style }}
       withCloseButton={dismissible}
-      closeButtonLabel="إغلاق"
+      closeButtonLabel={translateDS("إغلاق")}
       onClose={onDismiss}
       role={variant === "err" ? "alert" : "status"}
     >
@@ -183,7 +184,7 @@ export const Tag = ({ children, variant = "default", icon, removable, onRemove, 
       leftSection={icon}
       rightSection={
         removable ? (
-          <CloseButton size={12} onClick={onRemove} aria-label="إزالة الوسم" />
+          <CloseButton size={12} onClick={onRemove} aria-label={translateDS("إزالة الوسم")} />
         ) : undefined
       }
       className={className}

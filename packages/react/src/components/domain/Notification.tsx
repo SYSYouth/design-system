@@ -1,3 +1,4 @@
+import { translateDS } from "../../localization";
 import React, { useState } from "react";
 import { Icon } from "../../icons";
 import { Button } from "../ui/Button";
@@ -9,12 +10,12 @@ export function NotificationBell({ notifications, onRead, className }: Notificat
   const unread = notifications.filter((n) => !n.read).length;
   return (
     <div className={`sys-notif ${className ?? ""}`}>
-      <Button type="button" variant="ghost" size="sm" onClick={() => setOpen((v) => !v)} aria-label="الإشعارات" style={{ position: "relative" }}>
+      <Button type="button" variant="ghost" size="sm" onClick={() => setOpen((v) => !v)} aria-label={translateDS("الإشعارات")} style={{ position: "relative" }}>
         <Icon name="bell" size={18} />{unread > 0 && <span className="sys-notif-badge">{unread}</span>}
       </Button>
       {open && (
         <div className="sys-notif-panel">
-          {notifications.length === 0 && <div className="sys-muted">لا إشعارات</div>}
+          {notifications.length === 0 && <div className="sys-muted">{translateDS("لا إشعارات")}</div>}
           {notifications.map((n) => (
             <div key={n.id} className={`sys-notif-item${n.read ? "" : " is-unread"}`} onClick={() => onRead?.(n.id)}>
               <div className="sys-notif-title">{n.title}</div>

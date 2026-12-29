@@ -1,3 +1,4 @@
+import { translateDS } from "../../localization";
 import React from "react";
 import { Icon } from "../../icons";
 import { Button } from "../ui/Button";
@@ -22,7 +23,7 @@ export function TaskBoard({ tasks, onChange, className }: TaskBoardProps) {
               <div className="sys-task-meta">
                 {t.assignee && <span>{t.assignee}</span>}
                 {t.points !== undefined && <span className="sys-points-badge">{t.points}pts</span>}
-                <span className={`sys-priority is-${t.priority || "med"}`}>{t.priority === "high" ? "عالية" : t.priority === "low" ? "منخفضة" : "متوسطة"}</span>
+                <span className={`sys-priority is-${t.priority || "med"}`}>{t.priority === "high" ? translateDS("عالية") : t.priority === "low" ? translateDS("منخفضة") : translateDS("متوسطة")}</span>
               </div>
               <div className="sys-task-actions">
                 {col.key !== "todo" && <Button type="button" size="xs" variant="outline" onClick={() => move(t.id, col.key === "doing" ? "todo" : "doing")} aria-label="نقل للعمود السابق"><Icon name="arrow-right" size={14} /></Button>}

@@ -1,3 +1,4 @@
+import { translateDS } from "../../localization";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useEditor, EditorContent, ReactRenderer } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
@@ -168,7 +169,7 @@ export function RichEditor({ value, onChange, placeholder = "اكتب هنا…"
           <span className="sys-rich-sep" />
           <Btn on={() => { setLinkValue(editor.getAttributes("link").href || ""); setLinkMode(true); }} active={editor.isActive("link")} title="رابط"><Icon name="link" size={14} /></Btn>
           <Btn on={() => { setImageValue(""); setImageMode(true); }} active={false} title="صورة"><Icon name="image" size={14} /></Btn>
-          <Btn on={() => editor.chain().focus().undo().run()} active={false} title="تراجع"><Icon name="undo" size={14} /></Btn>
+          <Btn on={() => editor.chain().focus().undo().run()} active={false} title={translateDS("تراجع")}><Icon name="undo" size={14} /></Btn>
           <Btn on={() => editor.chain().focus().redo().run()} active={false} title="إعادة"><Icon name="redo" size={14} /></Btn>
         </div>
       )}
@@ -177,8 +178,8 @@ export function RichEditor({ value, onChange, placeholder = "اكتب هنا…"
           <div className="sys-rich-dialog-input">
             <Input label="" value={linkValue} onChange={(e: any) => setLinkValue(e.target.value)} placeholder="https://..." />
           </div>
-          <Button variant="primary" size="sm" onClick={() => { if (linkValue) editor.chain().focus().setLink({ href: linkValue }).run(); else editor.chain().focus().unsetLink().run(); setLinkMode(false); }}>حفظ</Button>
-          <Button variant="outline" size="sm" onClick={() => setLinkMode(false)}>إلغاء</Button>
+          <Button variant="primary" size="sm" onClick={() => { if (linkValue) editor.chain().focus().setLink({ href: linkValue }).run(); else editor.chain().focus().unsetLink().run(); setLinkMode(false); }}>{translateDS("حفظ")}</Button>
+          <Button variant="outline" size="sm" onClick={() => setLinkMode(false)}>{translateDS("إلغاء")}</Button>
         </div>
       )}
       {imageMode && (
@@ -195,7 +196,7 @@ export function RichEditor({ value, onChange, placeholder = "اكتب هنا…"
             reader.onload = () => { editor.chain().focus().setImage({ src: String(reader.result) }).run(); setImageMode(false); };
             reader.readAsDataURL(f);
           }} />
-          <Button variant="outline" size="sm" onClick={() => setImageMode(false)}>إلغاء</Button>
+          <Button variant="outline" size="sm" onClick={() => setImageMode(false)}>{translateDS("إلغاء")}</Button>
         </div>
       )}
       <EditorContent editor={editor} />

@@ -1,3 +1,4 @@
+import { translateDS } from "../../localization";
 import React, { useState, useRef, useEffect } from "react";
 import { Table as MTable, ScrollArea, Group, Text } from "@mantine/core";
 import { Icon } from "../../icons";
@@ -247,13 +248,13 @@ export function EditableTable({ columns, rows, onChange, onSaveRow, onDeleteRow,
                     <MTable.Td style={{ width: getW("__actions__"), minWidth: 0, overflow: "hidden", verticalAlign: "top" }}>
                       {isEditing ? (
                         <Group gap="xs" wrap="nowrap">
-                          <Button type="button" size="sm" variant="primary" onClick={saveEdit} loading={saving}>{saving ? "…" : "حفظ"}</Button>
-                          <Button type="button" size="sm" variant="outline" onClick={cancelEdit}>إلغاء</Button>
+                          <Button type="button" size="sm" variant="primary" onClick={saveEdit} loading={saving}>{saving ? "…" : translateDS("حفظ")}</Button>
+                          <Button type="button" size="sm" variant="outline" onClick={cancelEdit}>{translateDS("إلغاء")}</Button>
                         </Group>
                       ) : (
                         <Group gap="xs" wrap="nowrap">
-                          <Button type="button" size="sm" variant="outline" onClick={() => startEdit(row)}>تعديل</Button>
-                          {canDelete && <Button type="button" size="sm" variant="outline" danger onClick={() => setDeleteTarget(row.id)}>حذف</Button>}
+                          <Button type="button" size="sm" variant="outline" onClick={() => startEdit(row)}>{translateDS("تعديل")}</Button>
+                          {canDelete && <Button type="button" size="sm" variant="outline" danger onClick={() => setDeleteTarget(row.id)}>{translateDS("حذف")}</Button>}
                         </Group>
                       )}
                     </MTable.Td>
@@ -267,8 +268,8 @@ export function EditableTable({ columns, rows, onChange, onSaveRow, onDeleteRow,
       <Modal open={deleteTarget !== null} onClose={() => setDeleteTarget(null)} title="تأكيد الحذف" size="sm">
         <Text>هل تريد حذف هذا الصف؟</Text>
         <Group justify="flex-end" mt="md">
-          <Button type="button" size="sm" variant="outline" onClick={() => setDeleteTarget(null)}>إلغاء</Button>
-          <Button type="button" size="sm" variant="primary" danger onClick={confirmDelete}>حذف</Button>
+          <Button type="button" size="sm" variant="outline" onClick={() => setDeleteTarget(null)}>{translateDS("إلغاء")}</Button>
+          <Button type="button" size="sm" variant="primary" danger onClick={confirmDelete}>{translateDS("حذف")}</Button>
         </Group>
       </Modal>
     </div>

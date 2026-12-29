@@ -1,3 +1,4 @@
+import { translateDS } from "../../localization";
 import React, { useEffect, useRef, useState } from "react";
 import { Phone, Mail } from "lucide-react";
 import { Box, Container as MContainer, SimpleGrid } from "@mantine/core";
@@ -46,7 +47,7 @@ function ThemeSwitch({
       className={`sys-switch ${className}`}
       role="switch"
       aria-checked={mode === "dark"}
-      aria-label="التبديل بين الوضع النهاري والليلي"
+      aria-label={translateDS("التبديل بين الوضع النهاري والليلي")}
       onClick={onToggle}
     >
       <span className="sys-switch-track-icon sys-switch-track-icon--sun"><Icon name="sun" /></span>
@@ -124,7 +125,7 @@ export const Header = ({
       {logo && (
         <img
           src={mode === "dark" && logoDark ? logoDark : logo}
-          alt={`شعار ${siteHeading}`}
+          alt={siteHeading}
           width={44}
           height={44}
           loading="lazy"
@@ -143,7 +144,7 @@ export const Header = ({
       <div className="sys-wrap">
         {brand}
 
-        <nav className="sys-nav" aria-label="التنقل">
+        <nav className="sys-nav" aria-label={translateDS("التنقل")}>
           {tabs.map((tab) => (
             <Button
               key={tab.id}
@@ -164,7 +165,7 @@ export const Header = ({
             ref={menuButtonRef}
             type="button"
             className="sys-menu-toggle"
-            aria-label={menuOpen ? "إغلاق قائمة التنقل" : "فتح قائمة التنقل"}
+            aria-label={menuOpen ? translateDS("إغلاق قائمة التنقل") : translateDS("فتح قائمة التنقل")}
             aria-expanded={menuOpen}
             aria-controls="sys-mobile-nav"
             onClick={() => setMenuOpen((open) => !open)}
@@ -179,7 +180,7 @@ export const Header = ({
       <button
         type="button"
         className={`sys-mobile-scrim${menuOpen ? " is-open" : ""}`}
-        aria-label="إغلاق قائمة التنقل"
+        aria-label={translateDS("إغلاق قائمة التنقل")}
         tabIndex={menuOpen ? 0 : -1}
         onClick={() => setMenuOpen(false)}
         style={{ touchAction: "manipulation" }}
@@ -190,7 +191,7 @@ export const Header = ({
         className={`sys-mobile-nav${menuOpen ? " is-open" : ""}`}
         role="dialog"
         aria-modal="true"
-        aria-label="قائمة التنقل"
+        aria-label={translateDS("قائمة التنقل")}
         aria-hidden={!menuOpen}
       >
         <div className="sys-mobile-nav-head">
@@ -198,14 +199,14 @@ export const Header = ({
           <button
             type="button"
             className="sys-mobile-close"
-            aria-label="إغلاق قائمة التنقل"
+            aria-label={translateDS("إغلاق قائمة التنقل")}
             onClick={() => setMenuOpen(false)}
             style={{ touchAction: "manipulation" }}
           >
             <Icon name="x" size={18} />
           </button>
         </div>
-        <nav className="sys-mobile-links" aria-label="التنقل">
+        <nav className="sys-mobile-links" aria-label={translateDS("التنقل")}>
           {tabs.map((tab) => (
             <button
               key={tab.id}
@@ -227,8 +228,8 @@ export const Header = ({
         )}
         <div className="sys-mobile-nav-foot">
           <div>
-            <strong>الوضع الليلي</strong>
-            <span>بدّل بين الوضع النهاري والليلي</span>
+            <strong>{translateDS("الوضع الليلي")}</strong>
+            <span>{translateDS("بدّل بين الوضع النهاري والليلي")}</span>
           </div>
           <ThemeSwitch mode={mode} onToggle={onModeToggle} />
         </div>
@@ -295,7 +296,7 @@ export const Footer = ({
           {logo && (
             <img
               src={mode === "dark" && logoDark ? logoDark : logo}
-              alt={`شعار ${siteHeading}`}
+              alt={siteHeading}
               width={48}
               height={48}
               loading="lazy"
@@ -312,7 +313,7 @@ export const Footer = ({
             </div>
           </div>
           <p className="sys-footer-desc sys-footer-max-w" style={{ marginTop: "var(--space-3)", fontSize: "var(--text-xs)", lineHeight: 1.9 }}>
-            {description}
+            {translateDS(description)}
           </p>
           {(phone || email) && (
             <div
@@ -336,8 +337,8 @@ export const Footer = ({
         </div>
 
         <div className="sys-footer-col">
-          <h4>روابط سريعة</h4>
-          <nav aria-label="روابط سريعة" className="sys-footer-links">
+          <h4>{translateDS("روابط سريعة")}</h4>
+          <nav aria-label={translateDS("روابط سريعة")} className="sys-footer-links">
             {links.map((link) =>
               onNavigate && link.href.startsWith("#") ? (
                 <button
@@ -358,7 +359,7 @@ export const Footer = ({
         </div>
 
         <div className="sys-footer-col">
-          <h4>قنوات التواصل</h4>
+          <h4>{translateDS("قنوات التواصل")}</h4>
           <div style={{ marginTop: "var(--space-3)", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--space-2)" }}>
             {social.filter((s) => !email || s.href !== `mailto:${email}`).map((s) => (
               <a
@@ -369,7 +370,7 @@ export const Footer = ({
                 rel={s.href.startsWith("mailto:") || s.href.startsWith("tel:") ? undefined : "noopener noreferrer"}
               >
                 <span className="sys-footer-channel-icon">{s.icon}</span>
-                <span>{s.label}</span>
+                <span>{translateDS(s.label)}</span>
               </a>
             ))}
           </div>
@@ -377,12 +378,12 @@ export const Footer = ({
       </div>
 
       <div className="sys-footer-bottom">
-        <p>© {new Date().getFullYear()} {siteHeading}. جميع الحقوق محفوظة.</p>
-        <p>مبادرة شبابية مصرية — {address}</p>
+        <p>© {new Date().getFullYear()} {siteHeading}{translateDS(". جميع الحقوق محفوظة.")}</p>
+        <p>{translateDS("مبادرة شبابية مصرية —")} {translateDS(address)}</p>
       </div>
       {credits.length > 0 && (
         <p className="sys-footer-credit">
-          <span>اتبنى بواسطة</span>
+          <span>{translateDS("اتبنى بواسطة")}</span>
           {credits.map((credit, index) => (
             <span key={credit.href}>
               {index > 0 && <span aria-hidden="true"> · </span>}

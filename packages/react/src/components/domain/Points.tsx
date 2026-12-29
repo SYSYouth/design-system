@@ -1,3 +1,4 @@
+import { translateDS } from "../../localization";
 import React from "react";
 import { Table as MTable, ScrollArea, Text, Group } from "@mantine/core";
 
@@ -15,10 +16,10 @@ export function PointsLedger({ entries, className }: PointsLedgerProps) {
         <MTable highlightOnHover withTableBorder withRowBorders verticalSpacing="sm" fz="sm" style={{ width: "100%", tableLayout: "fixed" }}>
           <MTable.Thead>
             <MTable.Tr>
-              <MTable.Th className="sys-table-col-member">العضو</MTable.Th>
-              <MTable.Th className="sys-table-col-points">النقاط</MTable.Th>
+              <MTable.Th className="sys-table-col-member">{translateDS("العضو")}</MTable.Th>
+              <MTable.Th className="sys-table-col-points">{translateDS("النقاط")}</MTable.Th>
               <MTable.Th className="sys-table-col-reason">السبب</MTable.Th>
-              <MTable.Th className="sys-table-col-date">التاريخ</MTable.Th>
+              <MTable.Th className="sys-table-col-date">{translateDS("التاريخ")}</MTable.Th>
             </MTable.Tr>
           </MTable.Thead>
           <MTable.Tbody>
@@ -35,7 +36,7 @@ export function PointsLedger({ entries, className }: PointsLedgerProps) {
             {entries.length === 0 && (
               <MTable.Tr>
                 <MTable.Td colSpan={4}>
-                  <Text c="dimmed" ta="center" py="md">لا توجد بيانات</Text>
+                  <Text c="dimmed" ta="center" py="md">{translateDS("لا توجد بيانات")}</Text>
                 </MTable.Td>
               </MTable.Tr>
             )}

@@ -1,3 +1,5 @@
+import { getUIDirection, translateDSNode } from "../../localization";
+import { translateDS } from "../../localization";
 import React, { useState } from "react";
 import { Group, Stack, Box, Text, Title } from "@mantine/core";
 import { useForm } from "../../form";
@@ -151,7 +153,7 @@ const FIELD_LABELS: Partial<Record<keyof VolunteerValues, string>> = {
 };
 
 const fieldListLabel = (fields: Array<keyof VolunteerValues>) =>
-  fields.map((field) => FIELD_LABELS[field] ?? field).join("، ");
+  fields.map((field) => translateDS(FIELD_LABELS[field] ?? field)).join(getUIDirection() === "ltr" ? ", " : "، ");
 
 function OptionCard({
   icon,
@@ -244,25 +246,19 @@ function FileField({
           ) : (
             <span className="sys-file-drop-empty">
               <Icon name="upload" size={26} />
-              <strong>ارفع صورة</strong>
-              <span className="sys-file-drop-hint">اضغط هنا لاختيار صورة من جهازك أو كاميرا الموبايل</span>
+              <strong>{translateDS("ارفع صورة")}</strong>
+              <span className="sys-file-drop-hint">{translateDS("اضغط هنا لاختيار صورة من جهازك أو كاميرا الموبايل")}</span>
             </span>
           )}
         </button>
         {shownPreview && (
           <div className="sys-file-actions">
-            <Button variant="outline" size="xs" onClick={() => document.getElementById(inputId)?.click()}>
-              تغيير الصورة
-            </Button>
+            <Button variant="outline" size="xs" onClick={() => document.getElementById(inputId)?.click()}>{translateDS("تغيير الصورة")}</Button>
             {shownPreview && (
-              <Button variant="ghost" size="xs" onClick={() => setOpen(true)}>
-                عرض الصورة
-              </Button>
+              <Button variant="ghost" size="xs" onClick={() => setOpen(true)}>{translateDS("عرض الصورة")}</Button>
             )}
             {file && (
-              <Button variant="ghost" size="xs" onClick={() => onChange(null)}>
-                إزالة
-              </Button>
+              <Button variant="ghost" size="xs" onClick={() => onChange(null)}>{translateDS("إزالة")}</Button>
             )}
           </div>
         )}
@@ -280,13 +276,13 @@ function FileField({
       {file && (isHeic || previewFailed) && (
         <Text fz="xs" c="dimmed" role="note">
           {isHeic
-            ? "صورة HEIC من آيفون — المعاينة قد لا تظهر في متصفحك الحالي، لكن جرّب الإرسال؛ لو رُفضت حوّلها إلى JPG من تطبيق الصور."
-            : "تعذّرت معاينة الصورة في متصفحك — جرّب الإرسال؛ لو رُفضت اختر صورة أخرى من الكاميرا أو الاستوديو."}
+            ? translateDS("صورة HEIC من آيفون — المعاينة قد لا تظهر في متصفحك الحالي، لكن جرّب الإرسال؛ لو رُفضت حوّلها إلى JPG من تطبيق الصور.")
+            : translateDS("تعذّرت معاينة الصورة في متصفحك — جرّب الإرسال؛ لو رُفضت اختر صورة أخرى من الكاميرا أو الاستوديو.")}
         </Text>
       )}
       {error && (
         <Text fz="xs" c="red" id={errorId} role="alert">
-          {error}
+          {translateDSNode(error)}
         </Text>
       )}
       <Modal open={open} onClose={() => setOpen(false)} title={label} size="sm">
@@ -460,7 +456,7 @@ export function VolunteerForm({ mode = "general", committees = VOLUNTEER_COMMITT
     }
     setFocusTarget(missing[0]);
     setNotice(
-      missing.length === 1
+      getUIDirection() === "ltr" ? `Complete the missing fields: ${fieldListLabel(missing)}.` : missing.length === 1
         ? `الحقل الناقص: ${fieldListLabel(missing)} — الرسالة ظاهرة تحته، كمّله وكمّل.`
         : `الحقل الناقص: ${fieldListLabel(missing)} (${missing.length} حقول) — الرسائل ظاهرة تحت كل حقل، كمّلها وكمّل.`,
     );
@@ -531,7 +527,7 @@ export function VolunteerForm({ mode = "general", committees = VOLUNTEER_COMMITT
       const shown = names.slice(0, 5);
       const extra = names.length > shown.length ? ` و${names.length - shown.length} غيرها` : "";
       setNotice(
-        `الحقول الناقصة: ${fieldListLabel(shown)}${extra} — رجّعناك لأول خطوة فيها مشكلة. راجعها وكمّل.`,
+        getUIDirection() === "ltr" ? `Complete the missing fields: ${fieldListLabel(shown)}. Review the first step with an error.` : `الحقول الناقصة: ${fieldListLabel(shown)}${extra} — رجّعناك لأول خطوة فيها مشكلة. راجعها وكمّل.`,
       );
       if (firstBadStep >= 0) setStep(firstBadStep);
       setFocusTarget(names[0] ?? null);
@@ -545,20 +541,16 @@ export function VolunteerForm({ mode = "general", committees = VOLUNTEER_COMMITT
   return (
     <Card variant="default" lift padding="md" className={className} style={{ width: "100%", maxWidth: 760, margin: "0 auto" }}>
       <CardHeader
-        title={isCompetition ? "تسجيل المسابقة" : "تسجيل متطوع"}
-        subtitle={hideCommittee ? `لجنتك: ${lockedCommitteeName} — أكمل بياناتك على ثلاث خطوات، ثم أرسلها.` : (isCompetition ? "الرقم القومي مطلوب." : "أكمل بياناتك على أربع خطوات، ثم أرسل الطلب للمراجعة.")}
+        title={isCompetition ? translateDS("تسجيل المسابقة") : translateDS("تسجيل متطوع")}
+        subtitle={hideCommittee ? (getUIDirection() === "ltr" ? `Your committee: ${translateDSNode(lockedCommitteeName)} — complete the three steps, then submit.` : `لجنتك: ${lockedCommitteeName} — أكمل بياناتك على ثلاث خطوات، ثم أرسلها.`) : (isCompetition ? translateDS("الرقم القومي مطلوب.") : translateDS("أكمل بياناتك على أربع خطوات، ثم أرسل الطلب للمراجعة."))}
       />
       <CardContent>
         {!isCompetition && (
-          <Text fz="xs" c="dimmed" mb="sm" style={{ lineHeight: 1.8 }}>
-            بياناتك ومستنداتك تُستخدم لمراجعة طلبك فقط ومش بتنشر. النصوص بتتحفظ
-            تلقائيًا في المتصفح — لو قفلت الصفحة ارجع تكمّل من نفس المكان، وتقدر تمسح
-            بياناتك نهائيًا من صفحة الحساب في أي وقت.
-          </Text>
+          <Text fz="xs" c="dimmed" mb="sm" style={{ lineHeight: 1.8 }}>{translateDS("بياناتك ومستنداتك تُستخدم لمراجعة طلبك فقط ومش بتنشر. النصوص بتتحفظ تلقائيًا في المتصفح — لو قفلت الصفحة ارجع تكمّل من نفس المكان، وتقدر تمسح بياناتك نهائيًا من صفحة الحساب في أي وقت.")}</Text>
         )}
         <Steps
           className="volunteer-steps"
-          steps={STEPS.map((label) => ({ title: label }))}
+          steps={STEPS.map((label) => ({ title: translateDS(label) }))}
           current={step}
           size="sm"
           onChange={(i) => {
@@ -572,8 +564,7 @@ export function VolunteerForm({ mode = "general", committees = VOLUNTEER_COMMITT
               <Text fz="sm" c="red">
                 {notice}
               </Text>
-              <Text fz="xs" c="dimmed">
-                لو المشكلة مستمرة، كلّمنا واتساب:{" "}
+              <Text fz="xs" c="dimmed">{translateDS("لو المشكلة مستمرة، كلّمنا واتساب:")}{" "}
                 <a
                   href="https://wa.me/gaballahtech"
                   target="_blank"
@@ -586,31 +577,29 @@ export function VolunteerForm({ mode = "general", committees = VOLUNTEER_COMMITT
           )}
           {step === 0 && (
             <Stack gap="md">
-              <Title order={3}>البيانات الأساسية</Title>
+              <Title order={3}>{translateDS("البيانات الأساسية")}</Title>
               <Input
-                label="الاسم الكامل"
+                label={translateDS("الاسم الكامل")}
                 required
-                placeholder="مثال: أحمد علي"
+                placeholder={translateDS("مثال: أحمد علي")}
                 autoComplete="name"
                 enterKeyHint="next"
                 {...(form.getInputProps as any)("fullName")}
               />
 
               <Box>
-                <Text fz="sm" fw={600} mb={4}>
-                  هل ولدت في مصر؟
-                </Text>
+                <Text fz="sm" fw={600} mb={4}>{translateDS("هل ولدت في مصر؟")}</Text>
                 <div className="sys-option-row">
-                  <OptionCard icon={"map-pin" as IconName} label="نعم" selected={form.values.bornInEgypt === "yes"} onClick={() => form.setFieldValue("bornInEgypt", "yes")} />
-                  <OptionCard icon={"globe" as IconName} label="لا" selected={form.values.bornInEgypt === "no"} onClick={() => form.setFieldValue("bornInEgypt", "no")} />
+                  <OptionCard icon={"map-pin" as IconName} label={translateDS("نعم")} selected={form.values.bornInEgypt === "yes"} onClick={() => form.setFieldValue("bornInEgypt", "yes")} />
+                  <OptionCard icon={"globe" as IconName} label={translateDS("لا")} selected={form.values.bornInEgypt === "no"} onClick={() => form.setFieldValue("bornInEgypt", "no")} />
                 </div>
               </Box>
 
               {nationalIdOnFile ? (
-                <Text fz="sm" c="dimmed" role="status">الرقم القومي محفوظ لدينا من طلبك السابق — اترك الحقل كما هو للإبقاء عليه، أو اكتب رقمًا جديدًا لاستبداله.</Text>
+                <Text fz="sm" c="dimmed" role="status">{translateDS("الرقم القومي محفوظ لدينا من طلبك السابق — اترك الحقل كما هو للإبقاء عليه، أو اكتب رقمًا جديدًا لاستبداله.")}</Text>
               ) : null}
               <Input
-                label="الرقم القومي"
+                label={translateDS("الرقم القومي")}
                 inputDir="ltr"
                 inputMode="numeric"
                 autoComplete="off"
@@ -618,35 +607,32 @@ export function VolunteerForm({ mode = "general", committees = VOLUNTEER_COMMITT
                 spellCheck={false}
                 enterKeyHint="done"
                 required={form.values.bornInEgypt === "yes" && !nationalIdOnFile}
-                placeholder="14 رقمًا"
+                placeholder={translateDS("14 رقمًا")}
                 {...(form.getInputProps as any)("nationalId")}
               />
 
               {form.values.bornInEgypt === "yes" && (() => {
                 const p = parseEgyptianNationalId(form.values.nationalId);
                 return p.valid ? (
-                  <Text fz="sm" c="dimmed">
-                    الميلاد: {p.dob} · الجنس: {p.gender === "male" ? "ذكر" : "أنثى"}
+                  <Text fz="sm" c="dimmed">{translateDS("الميلاد:")} {p.dob} {translateDS("· الجنس:")} {p.gender === "male" ? translateDS("ذكر") : translateDS("أنثى")}
                   </Text>
                 ) : null;
               })()}
 
               {form.values.bornInEgypt === "no" && (
                 <>
-                  <Input label="تاريخ الميلاد" type="date" required {...(form.getInputProps as any)("dob")} />
+                  <Input label={translateDS("تاريخ الميلاد")} type="date" required {...(form.getInputProps as any)("dob")} />
                   <Box>
-                    <Text fz="sm" fw={600} mb={4}>
-                      النوع
-                    </Text>
+                    <Text fz="sm" fw={600} mb={4}>{translateDS("النوع")}</Text>
                     <RadioGroup
                       name="gender"
                       value={form.values.gender}
                       onChange={(v) => form.setFieldValue("gender", v as VolunteerValues["gender"])}
-                      aria-label="النوع"
+                      aria-label={translateDS("النوع")}
                     >
                       <Group>
-                        <Radio value="male" label="ذكر" />
-                        <Radio value="female" label="أنثى" />
+                        <Radio value="male" label={translateDS("ذكر")} />
+                        <Radio value="female" label={translateDS("أنثى")} />
                       </Group>
                     </RadioGroup>
                   </Box>
@@ -655,11 +641,11 @@ export function VolunteerForm({ mode = "general", committees = VOLUNTEER_COMMITT
 
               {/* البريد يُؤخذ من جلسة Google تلقائيًا ولا يُطلب من المتقدم. */}
               <Input
-                label="رقم الهاتف"
+                label={translateDS("رقم الهاتف")}
                 type="tel"
                 required
                 placeholder="01012345678"
-                hint="مطلوب للتواصل"
+                hint={translateDS("مطلوب للتواصل")}
                 autoComplete="tel"
                 inputMode="tel"
                 enterKeyHint="next"
@@ -671,9 +657,9 @@ export function VolunteerForm({ mode = "general", committees = VOLUNTEER_COMMITT
 
           {step === 1 && (
             <Stack gap="md">
-              <Title order={3}>البيانات الخاصة والمهمة</Title>
+              <Title order={3}>{translateDS("البيانات الخاصة والمهمة")}</Title>
               <Input
-                label="رقم ولي الأمر للطوارئ"
+                label={translateDS("رقم ولي الأمر للطوارئ")}
                 type="tel"
                 required
                 placeholder="01012345678"
@@ -685,35 +671,33 @@ export function VolunteerForm({ mode = "general", committees = VOLUNTEER_COMMITT
               />
               {!isCompetition && (
                 <>
-                  <FileField label="الصورة الشخصية (مطلوبة)" fieldId="personal-photo" fieldName="personalPhoto" file={form.values.personalPhoto} onChange={(f) => {
+                  <FileField label={translateDS("الصورة الشخصية (مطلوبة)")} fieldId="personal-photo" fieldName="personalPhoto" file={form.values.personalPhoto} onChange={(f) => {
                       form.setFieldValue("personalPhoto", f);
                       if (f) form.clearFieldError("personalPhoto");
                     }} existingPreviewUrl={existingPhotoUrl} error={form.errors.personalPhoto as string | undefined} />
                   <Box>
-                    <Text fz="sm" fw={600} mb={4}>
-                      شهادة الميلاد أو بطاقة الهوية (مطلوب — اختر واحدًا)
-                    </Text>
+                    <Text fz="sm" fw={600} mb={4}>{translateDS("شهادة الميلاد أو بطاقة الهوية (مطلوب — اختر واحدًا)")}</Text>
                     {form.errors.idType && (
-                      <Text fz="xs" c="red" role="alert">{form.errors.idType}</Text>
+                      <Text fz="xs" c="red" role="alert">{translateDSNode(form.errors.idType)}</Text>
                     )}
                     <div className="sys-option-row">
-                      <OptionCard icon={"file-text" as IconName} label="شهادة ميلاد" selected={form.values.idType === "birth"} onClick={() => { form.setFieldValue("idType", "birth"); form.setFieldValue("idFront", null); form.setFieldValue("idBack", null); }} />
-                      <OptionCard icon={"id-card" as IconName} label="بطاقة هوية" selected={form.values.idType === "id"} onClick={() => { form.setFieldValue("idType", "id"); form.setFieldValue("birthCertificate", null); }} />
+                      <OptionCard icon={"file-text" as IconName} label={translateDS("شهادة ميلاد")} selected={form.values.idType === "birth"} onClick={() => { form.setFieldValue("idType", "birth"); form.setFieldValue("idFront", null); form.setFieldValue("idBack", null); }} />
+                      <OptionCard icon={"id-card" as IconName} label={translateDS("بطاقة هوية")} selected={form.values.idType === "id"} onClick={() => { form.setFieldValue("idType", "id"); form.setFieldValue("birthCertificate", null); }} />
                     </div>
                   </Box>
                   {form.values.idType === "birth" && (
-                    <FileField label="شهادة الميلاد" fieldId="birth-certificate" fieldName="birthCertificate" file={form.values.birthCertificate} onChange={(f) => {
+                    <FileField label={translateDS("شهادة الميلاد")} fieldId="birth-certificate" fieldName="birthCertificate" file={form.values.birthCertificate} onChange={(f) => {
                         form.setFieldValue("birthCertificate", f);
                         if (f) form.clearFieldError("birthCertificate");
                       }} existingPreviewUrl={existingBirthUrl} error={form.errors.birthCertificate as string | undefined} />
                   )}
                   {form.values.idType === "id" && (
                     <>
-                      <FileField label="وجه البطاقة (مطلوبة)" fieldId="id-front" fieldName="idFront" file={form.values.idFront} onChange={(f) => {
+                      <FileField label={translateDS("وجه البطاقة (مطلوبة)")} fieldId="id-front" fieldName="idFront" file={form.values.idFront} onChange={(f) => {
                           form.setFieldValue("idFront", f);
                           if (f) form.clearFieldError("idFront");
                         }} existingPreviewUrl={existingIdFrontUrl} error={form.errors.idFront as string | undefined} />
-                      <FileField label="ظهر البطاقة (مطلوبة)" fieldId="id-back" fieldName="idBack" file={form.values.idBack} onChange={(f) => {
+                      <FileField label={translateDS("ظهر البطاقة (مطلوبة)")} fieldId="id-back" fieldName="idBack" file={form.values.idBack} onChange={(f) => {
                           form.setFieldValue("idBack", f);
                           if (f) form.clearFieldError("idBack");
                         }} existingPreviewUrl={existingIdBackUrl} error={form.errors.idBack as string | undefined} />
@@ -722,12 +706,12 @@ export function VolunteerForm({ mode = "general", committees = VOLUNTEER_COMMITT
                 </>
               )}
               <Select
-                label="المحافظة"
+                label={translateDS("المحافظة")}
                 required
-                placeholder="اختر المحافظة"
+                placeholder={translateDS("اختر المحافظة")}
                 options={EGYPT_GOVERNORATES.map((g) => ({ value: g.value, label: g.label }))}
                 value={form.values.governorate}
-                hint={autoGovRef.current ? "تم التعبئة تلقائيًا من الرقم القومي — يمكن تغييره" : undefined}
+                hint={autoGovRef.current ? translateDS("تم التعبئة تلقائيًا من الرقم القومي — يمكن تغييره") : undefined}
                 error={form.errors.governorate as string | undefined}
                 onChange={(v) => {
                   autoGovRef.current = null;
@@ -735,9 +719,9 @@ export function VolunteerForm({ mode = "general", committees = VOLUNTEER_COMMITT
                 }}
               />
               <Input
-                label="المدينة أو المنطقة"
+                label={translateDS("المدينة أو المنطقة")}
                 required
-                placeholder="القاهرة الجديدة"
+                placeholder={translateDS("القاهرة الجديدة")}
                 autoComplete="address-level2"
                 {...(form.getInputProps as any)("city")}
               />
@@ -746,70 +730,64 @@ export function VolunteerForm({ mode = "general", committees = VOLUNTEER_COMMITT
 
           {step === 2 && (
             <Stack gap="md">
-              <Title order={3}>الجزء الدراسي / المهني</Title>
-              <Input label="السنة الدراسية" placeholder="السنة الثالثة" {...(form.getInputProps as any)("studentYear")} />
+              <Title order={3}>{translateDS("الجزء الدراسي / المهني")}</Title>
+              <Input label={translateDS("السنة الدراسية")} placeholder={translateDS("السنة الثالثة")} {...(form.getInputProps as any)("studentYear")} />
               <Box>
-                <Text fz="sm" fw={600} mb={4}>
-                  المسار
-                </Text>
+                <Text fz="sm" fw={600} mb={4}>{translateDS("المسار")}</Text>
                 <div className="sys-option-row">
-                  <OptionCard icon={"school" as IconName} label="مدرسة" selected={form.values.educationTrack === "school"} onClick={() => form.setFieldValue("educationTrack", "school")} />
-                  <OptionCard icon={"building" as IconName} label="جامعة" selected={form.values.educationTrack === "university"} onClick={() => form.setFieldValue("educationTrack", "university")} />
-                  <OptionCard icon={"briefcase" as IconName} label="غير ذلك" selected={form.values.educationTrack === "other"} onClick={() => form.setFieldValue("educationTrack", "other")} />
+                  <OptionCard icon={"school" as IconName} label={translateDS("مدرسة")} selected={form.values.educationTrack === "school"} onClick={() => form.setFieldValue("educationTrack", "school")} />
+                  <OptionCard icon={"building" as IconName} label={translateDS("جامعة")} selected={form.values.educationTrack === "university"} onClick={() => form.setFieldValue("educationTrack", "university")} />
+                  <OptionCard icon={"briefcase" as IconName} label={translateDS("غير ذلك")} selected={form.values.educationTrack === "other"} onClick={() => form.setFieldValue("educationTrack", "other")} />
                 </div>
               </Box>
-              {form.values.educationTrack === "school" && <Input label="اسم المدرسة" {...(form.getInputProps as any)("schoolName")} />}
+              {form.values.educationTrack === "school" && <Input label={translateDS("اسم المدرسة")} {...(form.getInputProps as any)("schoolName")} />}
               {form.values.educationTrack === "university" && (
                 <>
-                  <Input label="اسم الجامعة" {...(form.getInputProps as any)("universityName")} />
-                  <Input label="الكلية" {...(form.getInputProps as any)("collegeName")} />
+                  <Input label={translateDS("اسم الجامعة")} {...(form.getInputProps as any)("universityName")} />
+                  <Input label={translateDS("الكلية")} {...(form.getInputProps as any)("collegeName")} />
                 </>
               )}
-              {form.values.educationTrack === "other" && <Textarea label="وصف المسار" rows={3} {...(form.getInputProps as any)("otherText")} />}
+              {form.values.educationTrack === "other" && <Textarea label={translateDS("وصف المسار")} rows={3} {...(form.getInputProps as any)("otherText")} />}
             </Stack>
           )}
 
           {step === 3 && !hideCommittee && (
             <Stack gap="md">
-              <Title order={3}>اللجنة والدوافع</Title>
-              <Text fz="sm" c="dimmed">
-                اختر اللجنة التي ترغب في الانضمام إليها، ثم اكتب دوافعك بوضوح. هذه الإجابات تُقرأ بعناية أثناء مراجعة الطلب.
-              </Text>
+              <Title order={3}>{translateDS("اللجنة والدوافع")}</Title>
+              <Text fz="sm" c="dimmed">{translateDS("اختر اللجنة التي ترغب في الانضمام إليها، ثم اكتب دوافعك بوضوح. هذه الإجابات تُقرأ بعناية أثناء مراجعة الطلب.")}</Text>
               <Select
-                label="اللجنة التي ترغب في الانضمام إليها"
+                label={translateDS("اللجنة التي ترغب في الانضمام إليها")}
                 required
-                placeholder="اختر اللجنة"
+                placeholder={translateDS("اختر اللجنة")}
                 options={committees}
                 value={form.values.committee}
                 error={form.errors.committee as string | undefined}
                 onChange={(v) => form.setFieldValue("committee", v)}
               />
               <Textarea
-                label="لماذا ترغب في التطوع في مبادرة SYS؟"
+                label={translateDS("لماذا ترغب في التطوع في مبادرة SYS؟")}
                 required
                 rows={4}
-                placeholder="اشرح دافعك ورؤيتك للمشاركة في المبادرة."
+                placeholder={translateDS("اشرح دافعك ورؤيتك للمشاركة في المبادرة.")}
                 {...(form.getInputProps as any)("whySys")}
               />
               <Textarea
                 label={
                   selectedCommittee
-                    ? `لماذا اخترت لجنة ${selectedCommittee.label}؟`
-                    : "لماذا اخترت هذه اللجنة؟"
+                    ? (getUIDirection() === "ltr" ? `Why did you choose ${translateDS(selectedCommittee.label)}?` : `لماذا اخترت لجنة ${selectedCommittee.label}؟`)
+                    : translateDS("لماذا اخترت هذه اللجنة؟")
                 }
                 required
                 rows={4}
-                placeholder="اشرح سبب اختيارك للجنة والمهارات التي تؤهلك للعمل فيها."
+                placeholder={translateDS("اشرح سبب اختيارك للجنة والمهارات التي تؤهلك للعمل فيها.")}
                 {...(form.getInputProps as any)("whyCommittee")}
               />
             </Stack>
           )}
 
           <Group justify="space-between" mt="xl">
-            <Button variant="outline" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0 || busy}>
-              السابق
-            </Button>
-            {step < STEPS.length - 1 ? <Button onClick={next} disabled={busy}>التالي</Button> : <Button type="submit" disabled={busy} loading={busy}>{busy ? "جاري الإرسال…" : (submitLabel || "إرسال الطلب")}</Button>}
+            <Button variant="outline" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0 || busy}>{translateDS("السابق")}</Button>
+            {step < STEPS.length - 1 ? <Button onClick={next} disabled={busy}>{translateDS("التالي")}</Button> : <Button type="submit" disabled={busy} loading={busy}>{busy ? translateDS("جاري الإرسال…") : (submitLabel || translateDS("إرسال الطلب"))}</Button>}
           </Group>
         </form>
       </CardContent>

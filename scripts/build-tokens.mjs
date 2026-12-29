@@ -29,7 +29,7 @@ const BASE = [
 async function buildFlat(name, source) {
   const sd = new StyleDictionary({
     log: { verbosity: "silent" },
-    source,
+    source: source.map((file) => file.split("\\").join("/")),
     platforms: {
       [name]: {
         transformGroup: "css",

@@ -1,3 +1,4 @@
+import { translateDS } from "../../localization";
 import React from "react";
 import { Icon } from "../../icons";
 
@@ -9,7 +10,7 @@ export function Alert({ type = "info", title, children, closable, onClose, class
         {title && <div className="sys-alert-title">{title}</div>}
         <div>{children}</div>
       </div>
-      {closable && <button type="button" className="sys-alert-close" onClick={onClose} aria-label="إغلاق"><Icon name="x" size={16} /></button>}
+      {closable && <button type="button" className="sys-alert-close" onClick={onClose} aria-label={translateDS("إغلاق")}><Icon name="x" size={16} /></button>}
     </div>
   );
 }
