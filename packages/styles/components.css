@@ -3350,3 +3350,70 @@ input[type='number'].sys-input::-webkit-inner-spin-button { -webkit-appearance: 
 .sys-footer-link { border-radius: var(--sys-control-radius); }
 .sys-footer-link:hover { color: var(--sys-experience-ink); }
 .sys-footer-bottom { border-color: var(--sys-experience-line); }
+
+/* V8: pair every filled foreground with its actual background; disabled wins
+   over variant/hover styling. Fixed dark-surface variants stay readable. */
+.sys-btn-primary-blue,
+.mantine-Button-root[data-sys-variant='primary-blue']:not([data-danger='true']):where(:not(:disabled):not([data-disabled])) {
+  background: var(--sys-button-blue-bg); color: var(--sys-button-solid-fg); border-color: transparent;
+}
+.sys-btn-primary-blue:hover:not(:disabled),
+.mantine-Button-root[data-sys-variant='primary-blue']:not([data-danger='true']):hover:where(:not(:disabled):not([data-disabled])) {
+  background: var(--sys-button-blue-hover); color: var(--sys-button-solid-fg);
+}
+.sys-btn-dark,
+.mantine-Button-root[data-sys-variant='dark']:not([data-danger='true']):where(:not(:disabled):not([data-disabled])) {
+  background: var(--sys-button-dark-bg); color: var(--sys-button-solid-fg); border-color: transparent;
+}
+.sys-btn-dark:hover:not(:disabled),
+.mantine-Button-root[data-sys-variant='dark']:not([data-danger='true']):hover:where(:not(:disabled):not([data-disabled])) {
+  background: var(--sys-button-dark-hover); color: var(--sys-button-solid-fg);
+}
+.mantine-Button-root[data-danger='true'][data-variant='filled']:where(:not(:disabled):not([data-disabled])) {
+  background: var(--sys-button-danger-bg); color: var(--sys-button-solid-fg); border-color: transparent;
+}
+.mantine-Button-root[data-danger='true'][data-variant='filled']:hover:where(:not(:disabled):not([data-disabled])) {
+  background: var(--sys-button-danger-hover); color: var(--sys-button-solid-fg);
+}
+.mantine-Button-root[data-danger='true']:not([data-variant='filled']):where(:not(:disabled):not([data-disabled])) {
+  color: var(--sys-experience-danger);
+}
+.mantine-Button-root[data-danger='true']:not([data-variant='filled']):hover:where(:not(:disabled):not([data-disabled])) {
+  background: var(--sys-experience-danger-bg); color: var(--sys-experience-danger);
+}
+.mantine-Button-root[data-sys-variant='outline-light']:not([data-danger='true']):where(:not(:disabled):not([data-disabled])),
+.mantine-Button-root[data-sys-variant='ghost-light']:not([data-danger='true']):where(:not(:disabled):not([data-disabled])) {
+  color: var(--sys-button-solid-fg);
+}
+.mantine-Button-root[data-sys-variant='outline-light']:not([data-danger='true']):where(:not(:disabled):not([data-disabled])) {
+  border-color: var(--sys-glass-border);
+}
+.mantine-Button-root[data-sys-variant='outline-light']:not([data-danger='true']):hover:where(:not(:disabled):not([data-disabled])),
+.mantine-Button-root[data-sys-variant='ghost-light']:not([data-danger='true']):hover:where(:not(:disabled):not([data-disabled])) {
+  background: var(--sys-glass-2); color: var(--sys-button-solid-fg);
+}
+/* Match disabled controls even if a filled variant or hover is active. */
+.theme-root :is(.sys-btn,.mantine-Button-root,.mantine-ActionIcon-root):is(:disabled,[data-disabled]),
+:is(.sys-btn,.mantine-Button-root,.mantine-ActionIcon-root):is(:disabled,[data-disabled]) {
+  background: var(--site-bg-muted);
+  background-image: none;
+  color: var(--site-muted);
+  border-color: var(--site-card-border);
+  opacity: 1;
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+.mantine-Combobox-dropdown, .mantine-Popover-dropdown {
+  background: var(--site-card); color: var(--site-fg); border-color: var(--site-card-border);
+}
+.mantine-Combobox-option, .mantine-Select-option { color: var(--site-fg); }
+.mantine-Combobox-option:is([data-combobox-selected],[data-combobox-active],:hover),
+.mantine-Select-option:is([data-combobox-selected],[data-combobox-active],:hover) {
+  background: var(--sys-experience-active); color: var(--sys-experience-active-ink);
+}
+.mantine-Input-input::placeholder, .sys-input::placeholder, .sys-textarea::placeholder {
+  color: var(--site-muted); opacity: 1;
+}
+:root[data-mode='dark'] { color-scheme: dark; }
+:root[data-mode='light'] { color-scheme: light; }

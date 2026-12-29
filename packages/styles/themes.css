@@ -284,3 +284,14 @@ html[data-pending-mode='light'] { background: #ffffff; color-scheme: light light
   --sys-experience-danger-bg: #46262d;
   --sys-experience-danger: #fca5a5;
 }
+
+/* Fixed solid button pairs are intentionally independent of theme inversion. */
+:root {
+  --sys-button-blue-bg: #0755ad;
+  --sys-button-blue-hover: #06458d;
+  --sys-button-dark-bg: #102444;
+  --sys-button-dark-hover: #203b60;
+  --sys-button-danger-bg: #b91c1c;
+  --sys-button-danger-hover: #991b1b;
+  --sys-button-solid-fg: #fff;
+}
