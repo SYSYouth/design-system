@@ -1,6 +1,6 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { MantineProvider, DirectionProvider, useMantineColorScheme } from "@mantine/core";
+import { MantineProvider, DirectionProvider } from "@mantine/core";
 import { sysTheme } from "./theme";
 import { ThemeContext, type ThemeContextValue } from "./theme-context";
 
@@ -32,14 +32,6 @@ function readStoredMode(): SysMode | null {
 function systemMode(): SysMode {
   if (typeof window === "undefined") return "light";
   return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-}
-
-function ColorSchemeSync({ mode }: { mode: SysMode }) {
-  const { setColorScheme } = useMantineColorScheme();
-  useEffect(() => {
-    setColorScheme(mode);
-  }, [mode, setColorScheme]);
-  return null;
 }
 
 /**
@@ -110,8 +102,8 @@ export function SysProvider({
     [mode, setMode],
   );
 
-  // Sync <html> + persist.
-  useEffect(() => {
+  // Sync <html> before paint + persist.
+  useLayoutEffect(() => {
     const dark = mode === "dark";
     document.documentElement.style.colorScheme = dark ? "dark" : "light";
     document.documentElement.dataset.pendingMode = mode;
@@ -161,8 +153,7 @@ export function SysProvider({
   return (
     <ThemeContext.Provider value={value}>
       <DirectionProvider initialDirection={currentDirection} detectDirection={false}>
-        <MantineProvider theme={sysTheme} defaultColorScheme={mode}>
-          <ColorSchemeSync mode={mode} />
+        <MantineProvider theme={sysTheme} forceColorScheme={mode}>
           <div className="theme-root" data-site={currentSite} data-mode={mode} dir={currentDirection}>
             {children}
           </div>
